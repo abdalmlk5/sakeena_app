@@ -34,6 +34,8 @@ class RegisterRequested extends AuthEvent {
 
 class LogoutRequested extends AuthEvent {}
 
+class GoogleSignInRequested extends AuthEvent {}
+
 class CheckAuthStatusRequested extends AuthEvent {}
 
 class ForgotPasswordRequested extends AuthEvent {

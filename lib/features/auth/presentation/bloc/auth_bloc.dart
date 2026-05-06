@@ -10,6 +10,7 @@ import '../../domain/usecases/get_user_profile_usecase.dart';
 import '../../domain/usecases/login_usecase.dart';
 import '../../domain/usecases/logout_usecase.dart';
 import '../../domain/usecases/register_usecase.dart';
+import '../../domain/usecases/sign_in_with_google_usecase.dart';
 import 'auth_event.dart';
 import 'auth_state.dart';
 
@@ -21,6 +22,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   final GetCurrentUserUseCase _getCurrentUserUseCase;
   final GetUserProfileUseCase _getUserProfileUseCase;
   final ForgotPasswordUseCase _forgotPasswordUseCase;
+  final SignInWithGoogleUseCase _signInWithGoogleUseCase;
 
   AuthBloc(
     this._loginUseCase,
@@ -29,12 +31,14 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     this._getCurrentUserUseCase,
     this._getUserProfileUseCase,
     this._forgotPasswordUseCase,
+    this._signInWithGoogleUseCase,
   ) : super(const AuthState()) {
     on<LoginRequested>(_onLoginRequested);
     on<RegisterRequested>(_onRegisterRequested);
     on<LogoutRequested>(_onLogoutRequested);
     on<CheckAuthStatusRequested>(_onCheckAuthStatusRequested);
     on<ForgotPasswordRequested>(_onForgotPasswordRequested);
+    on<GoogleSignInRequested>(_onGoogleSignInRequested);
   }
 
   Future<void> _onCheckAuthStatusRequested(
@@ -135,6 +139,23 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     await result.when(
       success: (_) async {
         emit(state.copyWith(status: const SuccessState(null)));
+      },
+      error: (failure) async {
+        emit(state.copyWith(status: ErrorState(failure)));
+      },
+    );
+  }
+
+  Future<void> _onGoogleSignInRequested(
+    GoogleSignInRequested event,
+    Emitter<AuthState> emit,
+  ) async {
+    emit(state.copyWith(status: const LoadingState()));
+    final result = await _signInWithGoogleUseCase();
+
+    await result.when(
+      success: (user) async {
+        emit(state.copyWith(status: SuccessState(user)));
       },
       error: (failure) async {
         emit(state.copyWith(status: ErrorState(failure)));
