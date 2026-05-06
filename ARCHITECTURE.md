@@ -108,3 +108,13 @@ We follow a feature-based Clean Architecture structure.
 
   Notes: after these changes run `flutter pub get` and rebuild generated files if needed (`flutter pub run build_runner build --delete-conflicting-outputs`).
 
+## 7. Localization (feat/localization)
+
+- **Integration:** Added `easy_localization` for runtime locale switching and JSON-based translations.
+- **Files added/modified:**
+  - `pubspec.yaml`: added `easy_localization` dependency and `assets/translations/` asset path.
+  - `assets/translations/en.json`, `assets/translations/ar.json`: translation resources.
+  - `lib/core/utils/app_strings.dart`: converted string constants to localized getters using `.tr()`.
+  - `lib/main.dart`: initialized `EasyLocalization` and wired localization delegates to `MaterialApp.router`.
+- **Notes:** Most translation keys were scaffolded; ensure translators fill production copy. Use `flutter pub run easy_localization:generate` to refresh generated keys.
+
