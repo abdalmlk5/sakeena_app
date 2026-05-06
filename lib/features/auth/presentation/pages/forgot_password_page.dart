@@ -71,7 +71,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                   ),
                 ),
                 SizedBox(height: 16.h),
-                Text('Sakeena', style: AppTextStyles.displayLargeGoldSerif),
+                Text(AppStrings.appName, style: AppTextStyles.displayLargeGoldSerif),
                 SizedBox(height: 40.h),
                 // Forgot Password Card
                 Container(
@@ -105,7 +105,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                         AppTextFormField(
                           controller: _emailController,
                           labelText: AppStrings.email,
-                          hintText: 'example@email.com',
+                          hintText: AppStrings.emailHint,
                           prefixIcon: const Icon(Icons.email_outlined),
                           keyboardType: TextInputType.emailAddress,
                           validator: AppValidations.validateEmail,

@@ -67,7 +67,7 @@ class _RegisterPageState extends State<RegisterPage> {
                 ),
                 SizedBox(height: 16.h),
                 // App Logo Name
-                Text('Sakeena', style: AppTextStyles.displayLargeGoldSerif),
+                Text(AppStrings.appName, style: AppTextStyles.displayLargeGoldSerif),
                 SizedBox(height: 40.h),
                 // Register Card
                 Container(
@@ -101,7 +101,7 @@ class _RegisterPageState extends State<RegisterPage> {
                         AppTextFormField(
                           controller: _nameController,
                           labelText: AppStrings.fullName,
-                          hintText: 'John Doe',
+                          hintText: AppStrings.nameHint,
                           prefixIcon: const Icon(Icons.person_outline),
                           validator: AppValidations.validateUserName,
                         ),
@@ -110,7 +110,7 @@ class _RegisterPageState extends State<RegisterPage> {
                         AppTextFormField(
                           controller: _emailController,
                           labelText: AppStrings.email,
-                          hintText: 'example@email.com',
+                          hintText: AppStrings.emailHint,
                           prefixIcon: const Icon(Icons.email_outlined),
                           keyboardType: TextInputType.emailAddress,
                           validator: AppValidations.validateEmail,
@@ -120,7 +120,7 @@ class _RegisterPageState extends State<RegisterPage> {
                         AppTextFormField(
                           controller: _passwordController,
                           labelText: AppStrings.password,
-                          hintText: '••••••••',
+                          hintText: AppStrings.passwordHint,
                           isPassword: true,
                           prefixIcon: const Icon(Icons.lock_outline),
                           validator: AppValidations.validatePassword,

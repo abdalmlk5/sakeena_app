@@ -67,7 +67,7 @@ class _LoginPageState extends State<LoginPage> {
                 ),
                 SizedBox(height: 16.h),
                 // App Logo Name
-                Text('Sakeena', style: AppTextStyles.displayLargeGoldSerif),
+                Text(AppStrings.appName, style: AppTextStyles.displayLargeGoldSerif),
                 SizedBox(height: 40.h),
                 // Login Card
                 Container(
@@ -101,7 +101,7 @@ class _LoginPageState extends State<LoginPage> {
                         AppTextFormField(
                           controller: _emailController,
                           labelText: AppStrings.email,
-                          hintText: 'example@email.com',
+                          hintText: AppStrings.emailHint,
                           prefixIcon: const Icon(Icons.email_outlined),
                           keyboardType: TextInputType.emailAddress,
                           validator: AppValidations.validateEmail,
@@ -111,7 +111,7 @@ class _LoginPageState extends State<LoginPage> {
                         AppTextFormField(
                           controller: _passwordController,
                           labelText: AppStrings.password,
-                          hintText: '••••••••',
+                          hintText: AppStrings.passwordHint,
                           isPassword: true,
                           prefixIcon: const Icon(Icons.lock_outline),
                           validator: (value) => AppValidations.required(

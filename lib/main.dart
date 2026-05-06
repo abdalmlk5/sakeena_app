@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:sakeena_app/config/di/di.dart';
 import 'package:sakeena_app/config/routes/app_router.dart';
 import 'package:sakeena_app/core/utils/app_theme.dart';
+import 'package:sakeena_app/core/utils/app_strings.dart';
 
 import 'features/auth/presentation/bloc/auth_bloc.dart';
 import 'features/auth/presentation/bloc/auth_event.dart';
@@ -37,7 +38,7 @@ class SakeenaApp extends StatelessWidget {
         splitScreenMode: true,
         builder: (context, child) {
           return MaterialApp.router(
-            title: 'Sakeena',
+            title: AppStrings.appName,
             debugShowCheckedModeBanner: false,
             theme: AppTheme.darkTheme,
             routerConfig: appRouter.router,
