@@ -5,73 +5,68 @@ This document serves as the single source of truth for the project's architectur
 ## 1. Tech Stack
 - **Framework:** Flutter
 - **Language:** Dart
+- **Backend/Auth:** Firebase (Auth, Firestore)
 - **State Management:** BLoC / Cubit
   - *Decision:* Use Cubit for simple flows and BLoC for complex event handling.
   - *Rule:* UI must not contain business logic. Cubits/BLoCs interact only with UseCases.
-  - *State Design:* Use `BaseState<T>` sealed class for UI states:
-    - `InitialState`: Initial idle state.
-    - `LoadingState`: Active async operation.
-    - `SuccessState<T>`: Holds data of type `T`.
-    - `ErrorState`: Holds a `Failure` object.
+  - *State Design:* Use `BaseState<T>` sealed class for UI states.
 
 ## 2. Architecture Pattern: Clean Architecture
 We follow a feature-based Clean Architecture structure.
 
-### Error Handling & API Responses
-- **Failure System:** A unified system used across Domain and Presentation layers.
-  - Types: `ServerFailure`, `CacheFailure`, `NetworkFailure`, `ValidationFailure`, `AuthFailure`.
-- **ErrorHandler:** Centralized utility that maps technical exceptions (e.g., `DioException`) to `Failure` objects.
-- **BaseResponse<T>:** A sealed class used for API/Data layer results:
-  - `SuccessBaseResponse<T>`: Contains the successful data.
-  - `ErrorBaseResponse<T>`: Contains a `Failure` object.
-- **Decision:** We use a custom `BaseResponse` instead of external functional libraries like `dartz` to maintain simplicity and full control over the data flow.
-
-### Layers:
+### Layering Rules:
 - **Presentation:** UI Widgets, Cubits/BLoCs, and UI State.
-- **Domain:** Entities, UseCases, and Repository Interfaces (Contracts).
+- **Domain:** Entities, UseCases, and Repository Interfaces (**Contracts**).
+  - *Constraint:* Use `abstract interface class` for Repository contracts.
 - **Data:** Repository Implementations, Data Sources (Remote/Local), and Models (DTOs).
+  - *Constraint:* Use `abstract interface class` for Data Source contracts.
 
-### Structure:
-```text
-lib/
-  ├── config/        # Dependency Injection, App Config, Dio setup
-  ├── core/          # Shared logic, base classes, utilities, network logic, theme
-  │   ├── base/      # BaseResponse, BaseState
-  │   ├── error/     # ErrorHandler, Failure classes
-  │   ├── network/   # Interceptors, API Clients
-  │   ├── cache/     # Local storage (CacheHelper)
-  │   ├── utils/     # Constants, Colors, TextStyles, Strings
-  │   └── validation/# Validation system
-  └── features/      # Feature-based modules
-```
+### Dependency Injection (DI):
+- **Library:** `get_it` with `injectable`.
+- **Constraint:** Always inject contracts (Interfaces) into UseCases/Repositories, not concrete implementations.
+- **Initialization:** Some singletons (like `GoogleSignIn`) require explicit `initialize()` with configuration (e.g., `serverClientId` for Android) before usage.
 
-### Design System
-- **Philosophy:** "Sakeena" (tranquility) - Minimalist Modern Luxury, Dark-mode primary.
-- **Colors:** strictly defined in `AppColors`. 
-  - Background: `#0B1C2E` (Deep Navy)
-  - Accent: `#C9A84C` (Gold)
-  - Secondary: `#D9E4F0` (Silver/Light Blue)
-- **Typography:** Dual-font strategy in `AppTextStyles`.
-  - *Spiritual/Reading:* `Noto Serif` (Line height 1.8).
-  - *UI/Navigation:* `Manrope`.
-- **Responsiveness:** Managed via `ScreenUtil` (Base size: 390x844).
-- **Theming:** Centralized in `AppTheme`. Supports Dark mode as the primary visual identity.
+## 3. Core Systems
 
 ### Navigation & Routing
 - **Library:** `GoRouter`
-- **Configuration:** Centralized in `lib/config/routes/app_router.dart`.
+- **Session Management:** Centralized in `AppRouter` using `CacheHelper` for fast redirects.
 - **Rules:**
-  - Standardized routing using `GoRouter` for better stability and simpler integration.
-  - Route paths are defined as static constants within the `AppRouter` or a dedicated class.
-  - Routing logic is separated from UI and Business Logic, accessed via DI (`getIt<AppRouter>()`).
-  - No code generation required for basic routing, ensuring faster development and fewer dependency conflicts.
+  - `redirect` logic must be asynchronous and depend on `CacheHelper` to avoid "flash" loading screens during authentication checks.
+  - Root transitions (Login <-> Home) use `context.go()`, sub-screens use `context.push()`.
 
-## 4. Rules and Constraints
-- Strictly follow SOLID and Clean Code principles.
-- No duplication.
-- Every decision must be documented here before implementation.
-- **Styling Rules:**
-  - Do NOT use `.copyWith()` on TextStyles in the UI layer. All styles must be predefined in `AppTextStyles`.
-  - Do NOT use color modifications like `.withOpacity()`, `.withAlpha()`, or `.withValues()` in the UI layer. Use only predefined colors in `AppColors`.
-  - Prefer using existing design system tokens over hardcoded values.
-- **Localization:** All strings must come from `AppStrings`. Arabic support will be added via a formal localization system later.
+### Authentication & Profile Sync
+- **OAuth Providers:** For Google Sign-In, the repository must retrieve both `idToken` and `accessToken` (via `authorizationClient`).
+- **Profile Synchronization:** Upon any successful login (Email or OAuth), the system must ensure a corresponding user document exists in the `users` Firestore collection.
+- **Logout Strategy:** A complete logout must invalidate three layers:
+  1. Firebase Auth session (`signOut()`).
+  2. OAuth Provider session (e.g., `GoogleSignIn().signOut()`).
+  3. Local Session Cache (`CacheHelper.clearAllData()`).
+
+### Data Persistence (Cache)
+- **Library:** `flutter_secure_storage` via `CacheHelper`.
+- **Rule:** Use `AppKeys` for all storage keys.
+- **Auth Flow:** Save `isLoggedIn: 'true'` in cache upon successful login/register; clear it on logout.
+
+### Error Handling & API Responses
+- **Failure System:** Unified system (`ServerFailure`, `AuthFailure`, etc.).
+- **ErrorHandler:** Maps technical exceptions (Firebase, Dio, etc.) to user-friendly messages.
+- **BaseResponse<T>:** Used for all Repository/UseCase returns.
+
+## 4. Coding & Git Standards
+
+### Code Style:
+- **Contracts First:** Always define `abstract interface class` for any external or internal service (DataSource, Repository).
+- **No Hardcoding:** All strings in `AppStrings`, all colors in `AppColors`, all keys in `AppKeys`.
+
+### Git Workflow:
+- **Commits:** Follow Conventional Commits (e.g., `feat:`, `fix:`, `chore:`, `style:`).
+- **Clean Commits Rule:** 
+  - Never commit generated files (`.g.dart`, `.config.dart`, `.freezed.dart`). These should be in `.gitignore`.
+  - Do not commit environment-specific files or IDE-specific files (`.idea`, `.vscode`).
+  - Commits should be atomic and grouped by functionality (e.g., Domain layer changes in one commit, Presentation in another).
+
+## 5. Design System
+- **Philosophy:** "Sakeena" (tranquility) - Minimalist Modern Luxury.
+- **Visual Identity:** Dark-mode primary, Gold accent, Deep Navy background.
+- **Styling Constraint:** No `.copyWith()` or `.withOpacity()` in UI. All styling must use `AppTextStyles` and `AppColors` tokens.

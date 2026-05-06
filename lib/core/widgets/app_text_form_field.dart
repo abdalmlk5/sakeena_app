@@ -48,6 +48,9 @@ class _AppTextFormFieldState extends State<AppTextFormField> {
           keyboardType: widget.keyboardType,
           textInputAction: widget.textInputAction,
           style: AppTextStyles.bodyUI,
+          onTapOutside: (event) {
+            FocusManager.instance.primaryFocus?.unfocus();
+          },
           decoration: InputDecoration(
             hintText: widget.hintText,
             hintStyle: AppTextStyles.hintUI,

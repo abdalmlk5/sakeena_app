@@ -11,7 +11,7 @@ abstract class AppIcons {
 
   // Example: static const String yourIcon = '${_iconsPath}icon_name.svg';
 
-  static const String cart = '${_iconsPath}cart.svg';
+  static const String googleIcon = '${_iconsPath}google_icon.svg';
 }
 
 abstract class AppImages {
@@ -19,5 +19,6 @@ abstract class AppImages {
 
   // Example: static const String yourIcon = '${_imagesPath}image_name.svg';
 
-  static const String appImage = '${_imagesPath}sakeena_logo.svg';
+  // static const String appImage = '${_imagesPath}sakeena_logo.svg';
+  static const String appImage = '${_imagesPath}sakeena_logo.png';
 }

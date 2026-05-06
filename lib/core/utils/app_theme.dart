@@ -62,14 +62,19 @@ abstract class AppTheme {
       // Input Decoration
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: AppColors.surfaceContainer,
+        fillColor: AppColors.surface,
         contentPadding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 20.h),
         hintStyle: AppTextStyles.hintUI,
         prefixIconColor: AppColors.onSurfaceVariantDim,
         suffixIconColor: AppColors.onSurfaceVariantDim,
         border: _border(AppColors.outlineVariant),
-        enabledBorder: _border(AppColors.outlineVariant),
-        focusedBorder: _border(AppColors.goldAccent),
+        enabledBorder: _border(
+          AppColors.goldAccentDark,
+        ), // Elegant subtle gold border
+        focusedBorder: _border(
+          AppColors.goldAccent,
+          width: 2.0,
+        ), // Increased thickness on focus
         errorBorder: _border(AppColors.error),
       ),
 
@@ -95,8 +100,9 @@ abstract class AppTheme {
     );
   }
 
-  static OutlineInputBorder _border(Color color) => OutlineInputBorder(
-    borderRadius: BorderRadius.circular(16.r),
-    borderSide: BorderSide(color: color, width: 1.2),
-  );
+  static OutlineInputBorder _border(Color color, {double width = 1.0}) =>
+      OutlineInputBorder(
+        borderRadius: BorderRadius.circular(16.r),
+        borderSide: BorderSide(color: color, width: width),
+      );
 }
