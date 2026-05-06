@@ -32,6 +32,13 @@ abstract class AppStrings {
   static const String dontHaveAccount = "Don't have an account? ";
   static const String signupNow = "Sign up now";
 
+    // App-wide
+    static const String appName = 'Sakeena';
+    static const String emailHint = 'example@email.com';
+    static const String passwordHint = '••••••••';
+    static const String userFallback = 'User';
+    static const String nameHint = 'Your full name';
+
     // Success messages
     static const String loginSuccess = 'Logged in successfully';
     static const String registerSuccess = 'Account created successfully';
@@ -112,4 +119,5 @@ abstract class AppStrings {
   static const String welcomeMessage = 'Welcome to Sakeena';
     static const String logout = 'Logout';
     static const String logoutSuccess = 'Logged out successfully';
+    static const String signInAborted = 'Sign in aborted by user';
 }

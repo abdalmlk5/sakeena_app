@@ -46,7 +46,7 @@ class HomePage extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text(
-                      '${AppStrings.welcomeMessage}, ${user?.name ?? 'User'}',
+                      '${AppStrings.welcomeMessage}, ${user?.name ?? AppStrings.userFallback}',
                       style: AppTextStyles.headlineUI,
                     ),
                     const SizedBox(height: 8),
