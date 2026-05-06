@@ -8,6 +8,7 @@ import 'package:sakeena_app/core/widgets/snack_bars.dart';
 import 'package:sakeena_app/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:sakeena_app/features/auth/presentation/bloc/auth_event.dart';
 import 'package:sakeena_app/features/auth/presentation/bloc/auth_state.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 import '../../../../core/utils/app_text_styles.dart';
 
@@ -27,7 +28,7 @@ class HomePage extends StatelessWidget {
       },
       child: Scaffold(
         appBar: AppBar(
-          title: const Text(AppStrings.home),
+          title: Text(AppStrings.home),
           actions: [
             IconButton(
               icon: const Icon(Icons.logout),
@@ -41,6 +42,7 @@ class HomePage extends StatelessWidget {
           builder: (context, state) {
             if (state.status is SuccessState) {
               final user = (state.status as SuccessState).data;
+              final isArabic = context.locale.languageCode == 'ar';
               return Center(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -54,11 +56,30 @@ class HomePage extends StatelessWidget {
                       user?.email ?? '',
                       style: AppTextStyles.bodyMediumGrey,
                     ),
+                    const SizedBox(height: 16),
+                    // Some random test strings
+                    Text(AppStrings.login),
+                    Text(AppStrings.register),
+                    Text(AppStrings.fullName),
+                    Text(AppStrings.emailHint),
+                    const SizedBox(height: 16),
+                    // Language switch for testing
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 24.0),
+                      child: SwitchListTile(
+                        title: Text(isArabic ? 'العربية' : 'English'),
+                        value: isArabic,
+                        onChanged: (v) async {
+                          final newLocale = v ? const Locale('ar') : const Locale('en');
+                          await context.setLocale(newLocale);
+                        },
+                      ),
+                    ),
                   ],
                 ),
               );
             }
-            return const Center(child: Text(AppStrings.welcomeMessage));
+            return Center(child: Text(AppStrings.welcomeMessage));
           },
         ),
       ),
