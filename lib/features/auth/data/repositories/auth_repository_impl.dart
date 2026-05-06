@@ -48,6 +48,23 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
+  Future<BaseResponse<UserEntity>> signInWithGoogle() async {
+    return ErrorHandler.execute(() async {
+      final credential = await _remoteDataSource.signInWithGoogle();
+      final userModel = UserModel.fromFirebaseUser(credential.user!);
+
+      // Check if user already has a profile in Firestore, if not create one
+      final profile = await _remoteDataSource.getUserProfile(userModel.id);
+      if (profile == null) {
+        await _remoteDataSource.saveUserProfile(userModel);
+      }
+
+      await _cacheHelper.writeData(key: AppKeys.isLoggedInKey, value: 'true');
+      return userModel;
+    });
+  }
+
+  @override
   Future<BaseResponse<void>> logout() async {
     return ErrorHandler.execute(() async {
       await _remoteDataSource.logout();
