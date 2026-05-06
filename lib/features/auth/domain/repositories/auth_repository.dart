@@ -21,4 +21,6 @@ abstract class AuthRepository {
   Future<BaseResponse<UserEntity?>> getUserProfile(String uid);
 
   Future<BaseResponse<void>> sendPasswordResetEmail(String email);
+
+  Future<BaseResponse<UserEntity>> signInWithGoogle();
 }

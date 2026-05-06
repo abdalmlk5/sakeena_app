@@ -56,6 +56,16 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
+  Future<BaseResponse<UserEntity>> signInWithGoogle() async {
+    return ErrorHandler.execute(() async {
+      final credential = await _remoteDataSource.signInWithGoogle();
+      final userModel = UserModel.fromFirebaseUser(credential.user!);
+      await _cacheHelper.writeData(key: AppKeys.isLoggedInKey, value: 'true');
+      return userModel;
+    });
+  }
+
+  @override
   UserEntity? getCurrentUser() {
     final user = _remoteDataSource.getCurrentUser();
     return user != null ? UserModel.fromFirebaseUser(user) : null;

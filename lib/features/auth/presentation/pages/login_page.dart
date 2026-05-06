@@ -9,6 +9,7 @@ import 'package:sakeena_app/core/utils/app_strings.dart';
 import 'package:sakeena_app/core/utils/app_text_styles.dart';
 import 'package:sakeena_app/core/validation/app_validations.dart';
 import 'package:sakeena_app/core/widgets/app_text_form_field.dart';
+import 'package:sakeena_app/core/widgets/snack_bars.dart';
 
 import '../bloc/auth_bloc.dart';
 import '../bloc/auth_event.dart';
@@ -40,19 +41,14 @@ class _LoginPageState extends State<LoginPage> {
       body: BlocListener<AuthBloc, AuthState>(
         listener: (context, state) {
           if (state.status is SuccessState) {
+            // Show success snackbar then navigate to home
+            snackBars.showSuccess(context, AppStrings.loginSuccess);
             context.go(AppRoutes.home);
           } else if (state.status is ErrorState) {
             final failure = (state.status as ErrorState).failure;
 
-            // Clean up previous snackbars to avoid double shows
-            ScaffoldMessenger.of(context).clearSnackBars();
-
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(failure.message),
-                backgroundColor: AppColors.error,
-              ),
-            );
+            // Show error snackbar
+            snackBars.showError(context, failure.message);
           }
         },
         child: SafeArea(
@@ -187,7 +183,9 @@ class _LoginPageState extends State<LoginPage> {
                         SizedBox(height: 32.h),
                         // Google Login Button
                         OutlinedButton(
-                          onPressed: () {},
+                          onPressed: () {
+                            context.read<AuthBloc>().add(GoogleSignInRequested());
+                          },
                           style: OutlinedButton.styleFrom(
                             backgroundColor: AppColors.surfaceLayer,
                             side: BorderSide.none,

@@ -12,7 +12,20 @@
           "package_name": "com.example.sakeena_app"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "460704102064-a3fg7ffatvvc71gqeosp6cibbhh6e8nh.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.sakeena_app",
+            "certificate_hash": "247e84b13d6f69a258477203849c28b3d6c04175"
+          }
+        },
+        {
+          "client_id": "460704102064-hscd428tjv986b63e7f2utod606lpr4c.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyA8TlF8TnyEKUPMaT9vBXMAmL8gRuZOV9M"
@@ -20,7 +33,19 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "460704102064-hscd428tjv986b63e7f2utod606lpr4c.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "460704102064-986mih8b5ghh6uvqs2a26l9fnl6so7io.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.sakeenaApp"
+              }
+            }
+          ]
         }
       }
     }

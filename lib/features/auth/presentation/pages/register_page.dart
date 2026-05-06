@@ -9,6 +9,7 @@ import 'package:sakeena_app/core/utils/app_strings.dart';
 import 'package:sakeena_app/core/utils/app_text_styles.dart';
 import 'package:sakeena_app/core/validation/app_validations.dart';
 import 'package:sakeena_app/core/widgets/app_text_form_field.dart';
+import 'package:sakeena_app/core/widgets/snack_bars.dart';
 
 import '../bloc/auth_bloc.dart';
 import '../bloc/auth_event.dart';
@@ -42,18 +43,13 @@ class _RegisterPageState extends State<RegisterPage> {
       body: BlocListener<AuthBloc, AuthState>(
         listener: (context, state) {
           if (state.status is SuccessState) {
+            // Show success snackbar then navigate to home
+            snackBars.showSuccess(context, AppStrings.registerSuccess);
             context.go(AppRoutes.home);
           } else if (state.status is ErrorState) {
             final failure = (state.status as ErrorState).failure;
 
-            ScaffoldMessenger.of(context).clearSnackBars();
-
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(failure.message),
-                backgroundColor: AppColors.error,
-              ),
-            );
+            snackBars.showError(context, failure.message);
           }
         },
         child: SafeArea(

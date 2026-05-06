@@ -9,6 +9,7 @@ import 'package:sakeena_app/core/utils/app_text_styles.dart';
 import 'package:sakeena_app/core/validation/app_validations.dart';
 import 'package:sakeena_app/core/widgets/app_text_form_field.dart';
 
+import '../../../../core/widgets/snack_bars.dart';
 import '../bloc/auth_bloc.dart';
 import '../bloc/auth_event.dart';
 import '../bloc/auth_state.dart';
@@ -44,21 +45,11 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
         listener: (context, state) {
           if (state.status is SuccessState &&
               (state.status as SuccessState).data == null) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text(AppStrings.passwordResetEmailSent),
-                backgroundColor: AppColors.success,
-              ),
-            );
+            snackBars.showSuccess(context, AppStrings.passwordResetEmailSent);
             context.pop();
           } else if (state.status is ErrorState) {
             final failure = (state.status as ErrorState).failure;
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(failure.message),
-                backgroundColor: AppColors.error,
-              ),
-            );
+            snackBars.showError(context, failure.message);
           }
         },
         child: SafeArea(

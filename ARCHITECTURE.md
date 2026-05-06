@@ -70,3 +70,15 @@ We follow a feature-based Clean Architecture structure.
 - **Philosophy:** "Sakeena" (tranquility) - Minimalist Modern Luxury.
 - **Visual Identity:** Dark-mode primary, Gold accent, Deep Navy background.
 - **Styling Constraint:** No `.copyWith()` or `.withOpacity()` in UI. All styling must use `AppTextStyles` and `AppColors` tokens.
+
+## History
+
+- **2026-05-06:** Implemented Google Sign-In (Firebase) across the app:
+  - Added `GoogleSignIn` provider to DI (`lib/config/di/firebase_module.dart`).
+  - Extended `AuthRemoteDataSource` to support `signInWithGoogle()` and to sign out the OAuth provider during logout (`lib/features/auth/data/datasources/auth_remote_data_source.dart`).
+  - Added `signInWithGoogle()` to the `AuthRepository` contract and implemented it in `AuthRepositoryImpl` (`lib/features/auth/domain/repositories/auth_repository.dart`, `lib/features/auth/data/repositories/auth_repository_impl.dart`).
+  - Wired `SignInWithGoogleUseCase` into `AuthBloc` and added the `GoogleSignInRequested` event and handler (`lib/features/auth/presentation/bloc/*`).
+  - Hooked the Google sign-in button on the login screen to dispatch `GoogleSignInRequested` (`lib/features/auth/presentation/pages/login_page.dart`).
+  - Ensured user document is created in Firestore after OAuth sign-in and set `isLoggedIn` in cache.
+  - Files changed: listed above; follow-up: run `flutter pub get`, rebuild generated DI if needed (`flutter pub run build_runner build --delete-conflicting-outputs`).
+

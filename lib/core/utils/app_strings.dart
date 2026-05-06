@@ -32,6 +32,10 @@ abstract class AppStrings {
   static const String dontHaveAccount = "Don't have an account? ";
   static const String signupNow = "Sign up now";
 
+    // Success messages
+    static const String loginSuccess = 'Logged in successfully';
+    static const String registerSuccess = 'Account created successfully';
+
   // Register Screen
   static const String createAccount = 'Create New Account';
   static const String registerSubtitle =
@@ -106,5 +110,6 @@ abstract class AppStrings {
   // Home Screen
   static const String home = 'Home';
   static const String welcomeMessage = 'Welcome to Sakeena';
-  static const String logout = 'Logout';
+    static const String logout = 'Logout';
+    static const String logoutSuccess = 'Logged out successfully';
 }
