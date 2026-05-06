@@ -5,119 +5,95 @@
 // Avoid duplicating strings anywhere else in the app.
 // Keep text consistent, readable, and reusable.
 
+import 'package:easy_localization/easy_localization.dart';
+
 abstract class AppStrings {
   // Common
-  static const String success = 'Success';
-  static const String fieldRequired = 'This field is required';
+    static String get success => 'success'.tr();
+    static String get fieldRequired => 'fieldRequired'.tr();
 
   // Auth - General
-  static const String email = 'Email Address';
-  static const String password = 'Password';
-  static const String login = 'Login';
-  static const String register = 'Register';
-  static const String fullName = 'Full Name';
+    static String get email => 'email'.tr();
+    static String get password => 'password'.tr();
+    static String get login => 'login'.tr();
+    static String get register => 'register'.tr();
+    static String get fullName => 'fullName'.tr();
 
   // Login Screen
-  static const String welcomeBack = 'Welcome back to Sakeena';
-  static const String loginSubtitle =
-      'Log in to experience a peaceful spiritual journey';
-  static const String forgotPassword = 'Forgot Password?';
-  static const String resetPassword = 'Reset Password';
-  static const String forgotPasswordSubtitle =
-      'Enter your email to receive a password reset link';
-  static const String passwordResetEmailSent =
-      'Password reset email sent successfully';
-  static const String loginWithGoogle = 'Login with Google';
-  static const String or = 'or';
-  static const String dontHaveAccount = "Don't have an account? ";
-  static const String signupNow = "Sign up now";
+  static String get welcomeBack => 'welcomeBack'.tr();
+  static String get loginSubtitle => 'loginSubtitle'.tr();
+  static String get forgotPassword => 'forgotPassword'.tr();
+  static String get resetPassword => 'resetPassword'.tr();
+  static String get forgotPasswordSubtitle => 'forgotPasswordSubtitle'.tr();
+  static String get passwordResetEmailSent => 'passwordResetEmailSent'.tr();
+  static String get loginWithGoogle => 'loginWithGoogle'.tr();
+  static String get or => 'or'.tr();
+  static String get dontHaveAccount => 'dontHaveAccount'.tr();
+  static String get signupNow => 'signupNow'.tr();
 
     // App-wide
-    static const String appName = 'Sakeena';
-    static const String emailHint = 'example@email.com';
-    static const String passwordHint = '••••••••';
-    static const String userFallback = 'User';
-    static const String nameHint = 'Your full name';
+    static String get appName => 'appName'.tr();
+    static String get emailHint => 'emailHint'.tr();
+    static String get passwordHint => 'passwordHint'.tr();
+    static String get userFallback => 'userFallback'.tr();
+    static String get nameHint => 'nameHint'.tr();
 
     // Success messages
-    static const String loginSuccess = 'Logged in successfully';
-    static const String registerSuccess = 'Account created successfully';
+    static String get loginSuccess => 'loginSuccess'.tr();
+    static String get registerSuccess => 'registerSuccess'.tr();
 
   // Register Screen
-  static const String createAccount = 'Create New Account';
-  static const String registerSubtitle =
-      'Join us to start your peaceful and spiritual journey';
-  static const String alreadyHaveAccount = 'Already have an account? ';
+    static String get createAccount => 'createAccount'.tr();
+    static String get registerSubtitle => 'registerSubtitle'.tr();
+    static String get alreadyHaveAccount => 'alreadyHaveAccount'.tr();
 
   // Error messages
-  static const String someThingWentWrong = 'Something went wrong';
-  static const String connectionTimeout =
-      "Connection timed out. Please check your internet and try again.";
-  static const String sendTimeout =
-      "Request timed out while sending data. Please try again.";
-  static const String receiveTimeout =
-      "Server took too long to respond. Please try again.";
-  static const String requestCancelled = "The request was cancelled.";
-  static const String noInternetConnection =
-      "No internet connection. Please check your network.";
-  static const String unexpectedError =
-      "An unexpected error occurred. Please try again later.";
-  static const String unknownError =
-      "An unknown error occurred. Please try again.";
-  static const String invalidRequest =
-      "Invalid request. Please check your input.";
-  static const String authFailed =
-      "Authentication failed. Please log in again.";
-  static const String forbidden =
-      "You don't have permission to perform this action.";
-  static const String notFound = "The requested resource was not found.";
-  static const String serverError =
-      "Our servers are currently experiencing issues. Please try again later.";
-  static const String defaultError = "Oops! Something went wrong.";
-  static const String defaultErrorTryAgain =
-      "Oops! Something went wrong. Please try again.";
-  static const String unexpectedErrorTryAgain =
-      "An unexpected error occurred. Please try again.";
-  static const String userAlreadyExists =
-      'This account already exists. Please try logging in or use a different email/phone.';
-  static const String invalidGender = 'Please select a valid gender.';
-  static const String invalidPhoneFormat =
-      'Invalid phone number format. Please check and try again.';
-  static const String userNotFound = 'No account found with this email.';
-  static const String wrongPassword = 'Incorrect password. Please try again.';
-  static const String emailAlreadyInUse =
-      'This email is already in use by another account.';
-  static const String weakPassword =
-      'Password is too weak. Please choose a stronger password.';
+  static String get someThingWentWrong => 'someThingWentWrong'.tr();
+  static String get connectionTimeout => 'connectionTimeout'.tr();
+  static String get sendTimeout => 'sendTimeout'.tr();
+  static String get receiveTimeout => 'receiveTimeout'.tr();
+  static String get requestCancelled => 'requestCancelled'.tr();
+  static String get noInternetConnection => 'noInternetConnection'.tr();
+  static String get unexpectedError => 'unexpectedError'.tr();
+  static String get unknownError => 'unknownError'.tr();
+  static String get invalidRequest => 'invalidRequest'.tr();
+  static String get authFailed => 'authFailed'.tr();
+  static String get forbidden => 'forbidden'.tr();
+  static String get notFound => 'notFound'.tr();
+  static String get serverError => 'serverError'.tr();
+  static String get defaultError => 'defaultError'.tr();
+  static String get defaultErrorTryAgain => 'defaultErrorTryAgain'.tr();
+  static String get unexpectedErrorTryAgain => 'unexpectedErrorTryAgain'.tr();
+  static String get userAlreadyExists => 'userAlreadyExists'.tr();
+  static String get invalidGender => 'invalidGender'.tr();
+  static String get invalidPhoneFormat => 'invalidPhoneFormat'.tr();
+  static String get userNotFound => 'userNotFound'.tr();
+  static String get wrongPassword => 'wrongPassword'.tr();
+  static String get emailAlreadyInUse => 'emailAlreadyInUse'.tr();
+  static String get weakPassword => 'weakPassword'.tr();
 
   // Validation messages
-  static const String emailRequired = 'Email is required';
-  static const String invalidEmail = 'Enter a valid email address';
-  static const String passwordRequired = 'Password is required';
-  static const String passwordTooShort =
-      'Password must be at least 8 characters';
-  static const String passwordLowercase =
-      'Password must contain at least one lowercase letter';
-  static const String passwordUppercase =
-      'Password must contain at least one uppercase letter';
-  static const String passwordNumber =
-      'Password must contain at least one number';
-  static const String passwordNotMatched = 'Password not matched';
-  static const String confirmPasswordRequired = 'Please confirm your password';
-  static const String usernameRequired = 'Username is required';
-  static const String usernameTooShort =
-      'Username must be at least 3 characters';
-  static const String usernameInvalid =
-      'Only letters, numbers and underscore allowed';
-  static const String firstNameRequired = 'First name is required';
-  static const String lastNameRequired = 'Last name is required';
-  static const String nameTooShort = 'Must be at least 3 characters';
-  static const String nameNoNumbers = 'Name must not contain numbers';
-  static const String phoneRequired = 'Phone number is required';
+  static String get emailRequired => 'emailRequired'.tr();
+  static String get invalidEmail => 'invalidEmail'.tr();
+  static String get passwordRequired => 'passwordRequired'.tr();
+  static String get passwordTooShort => 'passwordTooShort'.tr();
+  static String get passwordLowercase => 'passwordLowercase'.tr();
+  static String get passwordUppercase => 'passwordUppercase'.tr();
+  static String get passwordNumber => 'passwordNumber'.tr();
+  static String get passwordNotMatched => 'passwordNotMatched'.tr();
+  static String get confirmPasswordRequired => 'confirmPasswordRequired'.tr();
+  static String get usernameRequired => 'usernameRequired'.tr();
+  static String get usernameTooShort => 'usernameTooShort'.tr();
+  static String get usernameInvalid => 'usernameInvalid'.tr();
+  static String get firstNameRequired => 'firstNameRequired'.tr();
+  static String get lastNameRequired => 'lastNameRequired'.tr();
+  static String get nameTooShort => 'nameTooShort'.tr();
+  static String get nameNoNumbers => 'nameNoNumbers'.tr();
+  static String get phoneRequired => 'phoneRequired'.tr();
   // Home Screen
-  static const String home = 'Home';
-  static const String welcomeMessage = 'Welcome to Sakeena';
-    static const String logout = 'Logout';
-    static const String logoutSuccess = 'Logged out successfully';
-    static const String signInAborted = 'Sign in aborted by user';
+    static String get home => 'home'.tr();
+    static String get welcomeMessage => 'welcomeMessage'.tr();
+        static String get logout => 'logout'.tr();
+        static String get logoutSuccess => 'logoutSuccess'.tr();
+        static String get signInAborted => 'signInAborted'.tr();
 }
