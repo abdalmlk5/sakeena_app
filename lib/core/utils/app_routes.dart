@@ -22,11 +22,12 @@ abstract class AppRoutes {
   // ---------------------------------------------------------------------------
 
   // Route Names:
-  static const String login = 'login';
+  static const String login = '/login';
   static const String register = '/register';
-  static const String forgetPassword = '/forgetPassword';
-  static const String emailVerification = '/emailVerification';
-  static const String resetPassword = '/resetPassword';
+  static const String forgotPassword = '/forgot-password';
+  static const String home = '/home';
+  static const String emailVerification = '/email-verification';
+  static const String resetPassword = '/reset-password';
 
   /// Generates the appropriate [MaterialPageRoute] based on the provided [settings].
   static MaterialPageRoute<dynamic> onGenerateRoute(RouteSettings settings) {
