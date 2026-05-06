@@ -82,3 +82,29 @@ We follow a feature-based Clean Architecture structure.
   - Ensured user document is created in Firestore after OAuth sign-in and set `isLoggedIn` in cache.
   - Files changed: listed above; follow-up: run `flutter pub get`, rebuild generated DI if needed (`flutter pub run build_runner build --delete-conflicting-outputs`).
 
+  ## 6. Follow-up - 2026-05-06 (client UI & UX fixes)
+
+  - Added a reusable SnackBar helper and widget utilities to standardize success/error feedback:
+    - `lib/core/widgets/snack_bars.dart` now exposes `snackBars.showSuccess(...)` and
+      `snackBars.showError(...)` to clear existing snackbars and show a consistent floating
+      snackbar across the app.
+  - Replaced hard-coded success/error strings with `AppStrings` constants and added
+    `loginSuccess`, `registerSuccess`, and `logoutSuccess` in `lib/core/utils/app_strings.dart`.
+  - Fixed navigation and logout behavior:
+    - Removed a local `AuthBloc` provider from `HomePage` so the root `AuthBloc` is used.
+    - Home logout now shows a success snackbar and navigates to the login route using
+      `context.go(AppRoutes.login)` so the UI updates immediately without manual reload.
+  - Google sign-in improvements:
+    - Forced account chooser by signing out cached `GoogleSignIn` before `signIn()` to
+      allow selecting a different Google account on the client (`lib/features/auth/data/datasources/auth_remote_data_source.dart`).
+    - Ensured Firestore user document creation remains part of the OAuth flow.
+  - Assets and icons:
+    - Login and Register pages use centralized asset constants (`lib/core/utils/app_assets.dart`):
+      `AppImages.appImage` for the top logo and `AppIcons.googleIcon` for the Google button.
+    - Replaced previous Icon widgets with `Image.asset` / `SvgPicture.asset` referencing `AppAssets`.
+  - Misc UI updates:
+    - Unified snackbar usage across `login`, `register`, `forgot password`, and `home` pages to use the new helpers.
+    - Converted snackbar helpers to an instance API (singleton `snackBars`) per client preference.
+
+  Notes: after these changes run `flutter pub get` and rebuild generated files if needed (`flutter pub run build_runner build --delete-conflicting-outputs`).
+
