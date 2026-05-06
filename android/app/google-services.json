@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "460704102064",
+    "project_id": "sakeena-app-d58ef",
+    "storage_bucket": "sakeena-app-d58ef.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:460704102064:android:c135bc08464e0cc6e16d75",
+        "android_client_info": {
+          "package_name": "com.example.sakeena_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA8TlF8TnyEKUPMaT9vBXMAmL8gRuZOV9M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
