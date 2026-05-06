@@ -6,6 +6,38 @@
 // Keep text consistent, readable, and reusable.
 
 abstract class AppStrings {
+  // Common
+  static const String success = 'Success';
+  static const String fieldRequired = 'This field is required';
+
+  // Auth - General
+  static const String email = 'Email Address';
+  static const String password = 'Password';
+  static const String login = 'Login';
+  static const String register = 'Register';
+  static const String fullName = 'Full Name';
+
+  // Login Screen
+  static const String welcomeBack = 'Welcome back to Sakeena';
+  static const String loginSubtitle =
+      'Log in to experience a peaceful spiritual journey';
+  static const String forgotPassword = 'Forgot Password?';
+  static const String resetPassword = 'Reset Password';
+  static const String forgotPasswordSubtitle =
+      'Enter your email to receive a password reset link';
+  static const String passwordResetEmailSent =
+      'Password reset email sent successfully';
+  static const String loginWithGoogle = 'Login with Google';
+  static const String or = 'or';
+  static const String dontHaveAccount = "Don't have an account? ";
+  static const String signupNow = "Sign up now";
+
+  // Register Screen
+  static const String createAccount = 'Create New Account';
+  static const String registerSubtitle =
+      'Join us to start your peaceful and spiritual journey';
+  static const String alreadyHaveAccount = 'Already have an account? ';
+
   // Error messages
   static const String someThingWentWrong = 'Something went wrong';
   static const String connectionTimeout =
@@ -40,6 +72,12 @@ abstract class AppStrings {
   static const String invalidGender = 'Please select a valid gender.';
   static const String invalidPhoneFormat =
       'Invalid phone number format. Please check and try again.';
+  static const String userNotFound = 'No account found with this email.';
+  static const String wrongPassword = 'Incorrect password. Please try again.';
+  static const String emailAlreadyInUse =
+      'This email is already in use by another account.';
+  static const String weakPassword =
+      'Password is too weak. Please choose a stronger password.';
 
   // Validation messages
   static const String emailRequired = 'Email is required';
@@ -65,5 +103,8 @@ abstract class AppStrings {
   static const String nameTooShort = 'Must be at least 3 characters';
   static const String nameNoNumbers = 'Name must not contain numbers';
   static const String phoneRequired = 'Phone number is required';
-  static const String invalidPhone = 'Enter a valid phone number';
+  // Home Screen
+  static const String home = 'Home';
+  static const String welcomeMessage = 'Welcome to Sakeena';
+  static const String logout = 'Logout';
 }

@@ -70,3 +70,8 @@ lib/
 - Strictly follow SOLID and Clean Code principles.
 - No duplication.
 - Every decision must be documented here before implementation.
+- **Styling Rules:**
+  - Do NOT use `.copyWith()` on TextStyles in the UI layer. All styles must be predefined in `AppTextStyles`.
+  - Do NOT use color modifications like `.withOpacity()`, `.withAlpha()`, or `.withValues()` in the UI layer. Use only predefined colors in `AppColors`.
+  - Prefer using existing design system tokens over hardcoded values.
+- **Localization:** All strings must come from `AppStrings`. Arabic support will be added via a formal localization system later.

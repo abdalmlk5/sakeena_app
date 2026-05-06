@@ -13,17 +13,16 @@ abstract class AppTheme {
       // Backgrounds
       scaffoldBackgroundColor: AppColors.background,
       colorScheme: const ColorScheme.dark(
-        primary: AppColors.primary,
-        onPrimary: AppColors.onPrimary,
-        primaryContainer: AppColors.primaryContainer,
-        onPrimaryContainer: AppColors.onPrimaryContainer,
-        secondary: AppColors.secondary,
-        onSecondary: AppColors.onSecondary,
+        primary: AppColors.goldAccent,
+        onPrimary: AppColors.background,
+        secondary: AppColors.spiritualLight,
+        onSecondary: AppColors.background,
         surface: AppColors.surface,
         onSurface: AppColors.onSurface,
+        surfaceContainer: AppColors.surfaceContainer,
         error: AppColors.error,
-        onError: AppColors.onError,
         outline: AppColors.outline,
+        outlineVariant: AppColors.outlineVariant,
       ),
 
       // AppBar
@@ -37,14 +36,12 @@ abstract class AppTheme {
 
       // Card Theme
       cardTheme: CardThemeData(
-        color: AppColors.surfaceLayer,
+        color: AppColors.surfaceContainer,
         elevation: 0,
+        margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(24.r), // rounded-xl (1.5rem)
-          side: BorderSide(
-            color: AppColors.tertiary.withValues(alpha: 0.1),
-            width: 1,
-          ),
+          borderRadius: BorderRadius.circular(24.r),
+          side: const BorderSide(color: AppColors.outlineVariant, width: 1),
         ),
       ),
 
@@ -52,15 +49,12 @@ abstract class AppTheme {
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: AppColors.goldAccent,
-          foregroundColor: AppColors.onPrimary, // Dark text on gold
-          textStyle: AppTextStyles.manrope(
-            fontSize: 16,
-            fontWeight: FontWeight.w600,
-          ),
+          foregroundColor: AppColors.background, // Deep Navy text on gold
+          textStyle: AppTextStyles.buttonDark,
           elevation: 0,
           minimumSize: Size(double.infinity, 56.h),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16.r), // rounded-lg (1rem)
+            borderRadius: BorderRadius.circular(16.r),
           ),
         ),
       ),
@@ -68,22 +62,41 @@ abstract class AppTheme {
       // Input Decoration
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: AppColors.surfaceLayer.withValues(alpha: 0.5),
-        contentPadding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 18.h),
-        hintStyle: AppTextStyles.bodyUI.copyWith(
-          color: AppColors.onSurfaceVariant,
-        ),
-        labelStyle: AppTextStyles.labelSmall,
+        fillColor: AppColors.surfaceContainer,
+        contentPadding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 20.h),
+        hintStyle: AppTextStyles.hintUI,
+        prefixIconColor: AppColors.onSurfaceVariantDim,
+        suffixIconColor: AppColors.onSurfaceVariantDim,
         border: _border(AppColors.outlineVariant),
         enabledBorder: _border(AppColors.outlineVariant),
         focusedBorder: _border(AppColors.goldAccent),
         errorBorder: _border(AppColors.error),
       ),
+
+      // Divider Theme
+      dividerTheme: const DividerThemeData(
+        color: AppColors.divider,
+        thickness: 1,
+        space: 1,
+      ),
+
+      // Snack Bar Theme
+      snackBarTheme: SnackBarThemeData(
+        backgroundColor: AppColors.surfaceLayer,
+        behavior: SnackBarBehavior.floating,
+        elevation: 4,
+        insetPadding: EdgeInsets.all(16.r),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16.r),
+          side: const BorderSide(color: AppColors.outlineVariant, width: 1),
+        ),
+        contentTextStyle: AppTextStyles.snackBarText,
+      ),
     );
   }
 
   static OutlineInputBorder _border(Color color) => OutlineInputBorder(
-    borderRadius: BorderRadius.circular(8.r), // DEFAULT rounded (0.5rem)
-    borderSide: BorderSide(color: color, width: 1),
+    borderRadius: BorderRadius.circular(16.r),
+    borderSide: BorderSide(color: color, width: 1.2),
   );
 }
