@@ -70,3 +70,41 @@ We follow a feature-based Clean Architecture structure.
 - **Philosophy:** "Sakeena" (tranquility) - Minimalist Modern Luxury.
 - **Visual Identity:** Dark-mode primary, Gold accent, Deep Navy background.
 - **Styling Constraint:** No `.copyWith()` or `.withOpacity()` in UI. All styling must use `AppTextStyles` and `AppColors` tokens.
+
+## History
+
+- **2026-05-06:** Implemented Google Sign-In (Firebase) across the app:
+  - Added `GoogleSignIn` provider to DI (`lib/config/di/firebase_module.dart`).
+  - Extended `AuthRemoteDataSource` to support `signInWithGoogle()` and to sign out the OAuth provider during logout (`lib/features/auth/data/datasources/auth_remote_data_source.dart`).
+  - Added `signInWithGoogle()` to the `AuthRepository` contract and implemented it in `AuthRepositoryImpl` (`lib/features/auth/domain/repositories/auth_repository.dart`, `lib/features/auth/data/repositories/auth_repository_impl.dart`).
+  - Wired `SignInWithGoogleUseCase` into `AuthBloc` and added the `GoogleSignInRequested` event and handler (`lib/features/auth/presentation/bloc/*`).
+  - Hooked the Google sign-in button on the login screen to dispatch `GoogleSignInRequested` (`lib/features/auth/presentation/pages/login_page.dart`).
+  - Ensured user document is created in Firestore after OAuth sign-in and set `isLoggedIn` in cache.
+  - Files changed: listed above; follow-up: run `flutter pub get`, rebuild generated DI if needed (`flutter pub run build_runner build --delete-conflicting-outputs`).
+
+  ## 6. Follow-up - 2026-05-06 (client UI & UX fixes)
+
+  - Added a reusable SnackBar helper and widget utilities to standardize success/error feedback:
+    - `lib/core/widgets/snack_bars.dart` now exposes `snackBars.showSuccess(...)` and
+      `snackBars.showError(...)` to clear existing snackbars and show a consistent floating
+      snackbar across the app.
+  - Replaced hard-coded success/error strings with `AppStrings` constants and added
+    `loginSuccess`, `registerSuccess`, and `logoutSuccess` in `lib/core/utils/app_strings.dart`.
+  - Fixed navigation and logout behavior:
+    - Removed a local `AuthBloc` provider from `HomePage` so the root `AuthBloc` is used.
+    - Home logout now shows a success snackbar and navigates to the login route using
+      `context.go(AppRoutes.login)` so the UI updates immediately without manual reload.
+  - Google sign-in improvements:
+    - Forced account chooser by signing out cached `GoogleSignIn` before `signIn()` to
+      allow selecting a different Google account on the client (`lib/features/auth/data/datasources/auth_remote_data_source.dart`).
+    - Ensured Firestore user document creation remains part of the OAuth flow.
+  - Assets and icons:
+    - Login and Register pages use centralized asset constants (`lib/core/utils/app_assets.dart`):
+      `AppImages.appImage` for the top logo and `AppIcons.googleIcon` for the Google button.
+    - Replaced previous Icon widgets with `Image.asset` / `SvgPicture.asset` referencing `AppAssets`.
+  - Misc UI updates:
+    - Unified snackbar usage across `login`, `register`, `forgot password`, and `home` pages to use the new helpers.
+    - Converted snackbar helpers to an instance API (singleton `snackBars`) per client preference.
+
+  Notes: after these changes run `flutter pub get` and rebuild generated files if needed (`flutter pub run build_runner build --delete-conflicting-outputs`).
+

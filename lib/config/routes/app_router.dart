@@ -18,8 +18,8 @@ class AppRouter {
   late final GoRouter router = GoRouter(
     initialLocation: AppRoutes.home,
     debugLogDiagnostics: true,
-    redirect: (context, state) {
-      final String? isLoggedIn = _cacheHelper.readData(
+    redirect: (context, state) async {
+      final String? isLoggedIn = await _cacheHelper.readData(
         key: AppKeys.isLoggedInKey,
       );
       final bool hasSession = isLoggedIn == 'true';
