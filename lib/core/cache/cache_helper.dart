@@ -1,7 +1,7 @@
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:injectable/injectable.dart';
 
-abstract class CacheHelper {
+abstract interface class CacheHelper {
   Future<void> writeData({required String key, required dynamic value});
   Future<String?> readData({required String key});
   Future<bool> containsKey({required String key});

@@ -74,9 +74,9 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                     shape: BoxShape.circle,
                   ),
                   child: const Icon(
-                    Icons.lock_reset_rounded,
+                    Icons.mark_email_unread_outlined,
                     color: AppColors.goldAccent,
-                    size: 32,
+                    size: 64,
                   ),
                 ),
                 SizedBox(height: 16.h),

@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sakeena_app/core/base/base_state.dart';
+import 'package:sakeena_app/core/utils/app_assets.dart';
 import 'package:sakeena_app/core/utils/app_colors.dart';
 import 'package:sakeena_app/core/utils/app_routes.dart';
 import 'package:sakeena_app/core/utils/app_strings.dart';
@@ -44,7 +46,7 @@ class _LoginPageState extends State<LoginPage> {
           } else if (state.status is ErrorState) {
             final failure = (state.status as ErrorState).failure;
 
-            // Clean up previous snackbars to avoid double shows
+            // Clean up previous snack bars to avoid double shows
             ScaffoldMessenger.of(context).clearSnackBars();
 
             ScaffoldMessenger.of(context).showSnackBar(
@@ -60,22 +62,17 @@ class _LoginPageState extends State<LoginPage> {
             child: Column(
               children: [
                 SizedBox(height: 40.h),
-                // Top Icon (Stars)
-                Container(
-                  padding: EdgeInsets.all(16.r),
-                  decoration: const BoxDecoration(
-                    color: AppColors.surfaceLayer,
-                    shape: BoxShape.circle,
-                  ),
-                  child: const Icon(
-                    Icons.auto_awesome,
-                    color: AppColors.goldAccent,
-                    size: 32,
-                  ),
+                // App Logo
+                // SvgPicture.asset(
+                //   AppImages.appImage,
+                //   height: 100.h,
+                //   fit: BoxFit.contain,
+                // ),
+                Image.asset(
+                  AppImages.appImage,
+                  height: 100.h,
+                  fit: BoxFit.contain,
                 ),
-                SizedBox(height: 16.h),
-                // App Logo Name
-                Text('Sakeena', style: AppTextStyles.displayLargeGoldSerif),
                 SizedBox(height: 40.h),
                 // Login Card
                 Container(
@@ -187,7 +184,11 @@ class _LoginPageState extends State<LoginPage> {
                         SizedBox(height: 32.h),
                         // Google Login Button
                         OutlinedButton(
-                          onPressed: () {},
+                          onPressed: () {
+                            context.read<AuthBloc>().add(
+                              GoogleSignInRequested(),
+                            );
+                          },
                           style: OutlinedButton.styleFrom(
                             backgroundColor: AppColors.surfaceLayer,
                             side: BorderSide.none,
@@ -204,10 +205,10 @@ class _LoginPageState extends State<LoginPage> {
                                 style: AppTextStyles.buttonWhite,
                               ),
                               SizedBox(width: 12.w),
-                              const Icon(
-                                Icons.g_mobiledata,
-                                color: AppColors.onSurface,
-                                size: 32,
+                              SvgPicture.asset(
+                                AppIcons.googleIcon,
+                                height: 24.h,
+                                width: 24.w,
                               ),
                             ],
                           ),

@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sakeena_app/core/base/base_state.dart';
+import 'package:sakeena_app/core/utils/app_assets.dart';
 import 'package:sakeena_app/core/utils/app_colors.dart';
 import 'package:sakeena_app/core/utils/app_routes.dart';
 import 'package:sakeena_app/core/utils/app_strings.dart';
@@ -61,22 +62,17 @@ class _RegisterPageState extends State<RegisterPage> {
             child: Column(
               children: [
                 SizedBox(height: 40.h),
-                // Top Icon (Stars)
-                Container(
-                  padding: EdgeInsets.all(16.r),
-                  decoration: const BoxDecoration(
-                    color: AppColors.surfaceLayer,
-                    shape: BoxShape.circle,
-                  ),
-                  child: const Icon(
-                    Icons.auto_awesome,
-                    color: AppColors.goldAccent,
-                    size: 32,
-                  ),
+                // App Logo
+                // SvgPicture.asset(
+                //   AppImages.appImage,
+                //   height: 100.h,
+                //   fit: BoxFit.contain,
+                // ),
+                Image.asset(
+                  AppImages.appImage,
+                  height: 100.h,
+                  fit: BoxFit.contain,
                 ),
-                SizedBox(height: 16.h),
-                // App Logo Name
-                Text('Sakeena', style: AppTextStyles.displayLargeGoldSerif),
                 SizedBox(height: 40.h),
                 // Register Card
                 Container(
