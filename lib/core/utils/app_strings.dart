@@ -9,15 +9,15 @@ import 'package:easy_localization/easy_localization.dart';
 
 abstract class AppStrings {
   // Common
-    static String get success => 'success'.tr();
-    static String get fieldRequired => 'fieldRequired'.tr();
+  static String get success => 'success'.tr();
+  static String get fieldRequired => 'fieldRequired'.tr();
 
   // Auth - General
-    static String get email => 'email'.tr();
-    static String get password => 'password'.tr();
-    static String get login => 'login'.tr();
-    static String get register => 'register'.tr();
-    static String get fullName => 'fullName'.tr();
+  static String get email => 'email'.tr();
+  static String get password => 'password'.tr();
+  static String get login => 'login'.tr();
+  static String get register => 'register'.tr();
+  static String get fullName => 'fullName'.tr();
 
   // Login Screen
   static String get welcomeBack => 'welcomeBack'.tr();
@@ -31,21 +31,23 @@ abstract class AppStrings {
   static String get dontHaveAccount => 'dontHaveAccount'.tr();
   static String get signupNow => 'signupNow'.tr();
 
-    // App-wide
-    static String get appName => 'appName'.tr();
-    static String get emailHint => 'emailHint'.tr();
-    static String get passwordHint => 'passwordHint'.tr();
-    static String get userFallback => 'userFallback'.tr();
-    static String get nameHint => 'nameHint'.tr();
+  // App-wide
+  static String get appName => 'appName'.tr();
+  static String get appNameArabic => 'appNameArabic'.tr();
+  static String get appNameEnglish => 'appNameEnglish'.tr();
+  static String get emailHint => 'emailHint'.tr();
+  static String get passwordHint => 'passwordHint'.tr();
+  static String get userFallback => 'userFallback'.tr();
+  static String get nameHint => 'nameHint'.tr();
 
-    // Success messages
-    static String get loginSuccess => 'loginSuccess'.tr();
-    static String get registerSuccess => 'registerSuccess'.tr();
+  // Success messages
+  static String get loginSuccess => 'loginSuccess'.tr();
+  static String get registerSuccess => 'registerSuccess'.tr();
 
   // Register Screen
-    static String get createAccount => 'createAccount'.tr();
-    static String get registerSubtitle => 'registerSubtitle'.tr();
-    static String get alreadyHaveAccount => 'alreadyHaveAccount'.tr();
+  static String get createAccount => 'createAccount'.tr();
+  static String get registerSubtitle => 'registerSubtitle'.tr();
+  static String get alreadyHaveAccount => 'alreadyHaveAccount'.tr();
 
   // Error messages
   static String get someThingWentWrong => 'someThingWentWrong'.tr();
@@ -90,10 +92,42 @@ abstract class AppStrings {
   static String get nameTooShort => 'nameTooShort'.tr();
   static String get nameNoNumbers => 'nameNoNumbers'.tr();
   static String get phoneRequired => 'phoneRequired'.tr();
+
+  // Onboarding
+  static String get onboardingSkip => 'onboarding_skip'.tr();
+  static String get onboardingNext => 'onboarding_next'.tr();
+  static String get onboardingBack => 'onboarding_back'.tr();
+  static String get onboardingDone => 'onboarding_done'.tr();
+
+  // Onboarding Pages
+  static String get splashTagline => 'splash_tagline'.tr();
+  static String get ob1Title => 'ob1_title'.tr();
+  static String get ob1Subtitle => 'ob1_subtitle'.tr();
+  static String get ob2Title => 'ob2_title'.tr();
+  static String get ob2Subtitle => 'ob2_subtitle'.tr();
+  static String get ob2OptionGps => 'ob2_option_gps'.tr();
+  static String get ob2OptionManual => 'ob2_option_manual'.tr();
+  static String get ob3Title => 'ob3_title'.tr();
+  static String get ob3Subtitle => 'ob3_subtitle'.tr();
+  static String get ob3NotifAdhan => 'ob3_notif_adhan'.tr();
+  static String get ob3NotifPre => 'ob3_notif_pre'.tr();
+  static String get ob3NotifIqama => 'ob3_notif_iqama'.tr();
+  static String get ob3Note => 'ob3_note'.tr();
+  static String get ob4Title => 'ob4_title'.tr();
+  static String get ob4Subtitle => 'ob4_subtitle'.tr();
+  static String get ob4Dark => 'ob4_dark'.tr();
+  static String get ob4Light => 'ob4_light'.tr();
+  static String get ob4System => 'ob4_system'.tr();
+
+  // Language Selection
+  static String get ob4LanguageTitle => 'ob4_language_title'.tr();
+  static String get arabic => 'arabic'.tr();
+  static String get english => 'english'.tr();
+
   // Home Screen
-    static String get home => 'home'.tr();
-    static String get welcomeMessage => 'welcomeMessage'.tr();
-        static String get logout => 'logout'.tr();
-        static String get logoutSuccess => 'logoutSuccess'.tr();
-        static String get signInAborted => 'signInAborted'.tr();
+  static String get home => 'home'.tr();
+  static String get welcomeMessage => 'welcomeMessage'.tr();
+  static String get logout => 'logout'.tr();
+  static String get logoutSuccess => 'logoutSuccess'.tr();
+  static String get signInAborted => 'signInAborted'.tr();
 }

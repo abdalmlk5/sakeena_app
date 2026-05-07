@@ -1,9 +1,9 @@
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sakeena_app/core/utils/app_colors.dart';
+import 'package:sakeena_app/core/utils/app_strings.dart';
 import 'package:sakeena_app/core/utils/app_text_styles.dart';
 import 'package:sakeena_app/features/splash/presentation/cubit/splash_cubit.dart';
 import 'package:sakeena_app/features/splash/presentation/widgets/animated_logo.dart';
@@ -76,15 +76,15 @@ class _SplashScreenState extends State<SplashScreen>
         }
       },
       child: Scaffold(
-        backgroundColor: AppColors.background(context),
+        backgroundColor: AppColors.background,
         body: Stack(
           children: [
             // LAYER 1 — GEOMETRIC PATTERN
             Positioned.fill(
               child: CustomPaint(
                 painter: GeometricPatternPainter(
-                  patternColor: AppColors.goldAccent(context),
-                  opacity: 0.06,
+                  patternColor: AppColors.goldAccent,
+                  opacity: AppColors.isDark ? 0.06 : 0.12,
                 ),
               ),
             ),
@@ -97,7 +97,9 @@ class _SplashScreenState extends State<SplashScreen>
                   height: 260.w,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: AppColors.goldAccent(context).withOpacity(0.04),
+                    color: AppColors.goldAccent.withValues(
+                      alpha: AppColors.isDark ? 0.04 : 0.08,
+                    ),
                   ),
                 ),
               ),
@@ -105,63 +107,63 @@ class _SplashScreenState extends State<SplashScreen>
 
             // LAYER 3 — MAIN CONTENT COLUMN
             SafeArea(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const AnimatedLogo(size: 160.0),
-                  SizedBox(height: 28.h),
+              child: Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const Spacer(),
+                    const AnimatedLogo(size: 160.0),
+                    SizedBox(height: 28.h),
 
-                  // APP NAME (Arabic)
-                  FadeTransition(
-                    opacity: _nameFade,
-                    child: SlideTransition(
-                      position: _nameSlide,
-                      child: Text(
-                        'سكينة',
-                        style: AppTextStyles.displaySpiritual.copyWith(
-                          fontSize: 34.sp,
-                          color: AppColors.onSurface(context),
+                    // APP NAME (Arabic)
+                    FadeTransition(
+                      opacity: _nameFade,
+                      child: SlideTransition(
+                        position: _nameSlide,
+                        child: Text(
+                          AppStrings.appNameArabic,
+                          style: AppTextStyles.displaySpiritual.copyWith(
+                            fontSize: 34.sp,
+                            color: AppColors.onSurface,
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                  SizedBox(height: 6.h),
+                    SizedBox(height: 6.h),
 
-                  // CROSS-LANGUAGE LABEL
-                  FadeTransition(
-                    opacity: _nameFade,
-                    child: Text(
-                      'Sakeena',
-                      style: AppTextStyles.labelMediumGold.copyWith(
-                        fontSize: 14.sp,
-                        color: AppColors.goldAccent(context),
-                        letterSpacing: 2.0,
+                    // CROSS-LANGUAGE LABEL
+                    FadeTransition(
+                      opacity: _nameFade,
+                      child: Text(
+                        AppStrings.appNameEnglish,
+                        style: AppTextStyles.labelMediumGold.copyWith(
+                          fontSize: 14.sp,
+                          color: AppColors.goldAccent,
+                          letterSpacing: 2.0,
+                        ),
                       ),
                     ),
-                  ),
-                  SizedBox(height: 10.h),
+                    SizedBox(height: 10.h),
 
-                  // TAGLINE
-                  FadeTransition(
-                    opacity: _taglineFade,
-                    child: Text(
-                      'splash_tagline'.tr(),
-                      style: AppTextStyles.labelSmall.copyWith(
-                        fontSize: 13.sp,
-                        color: AppColors.onSurfaceVariantDim(context),
+                    // TAGLINE
+                    FadeTransition(
+                      opacity: _taglineFade,
+                      child: Text(
+                        AppStrings.splashTagline,
+                        style: AppTextStyles.labelSmall.copyWith(
+                          fontSize: 13.sp,
+                          color: AppColors.onSurfaceVariantDim,
+                        ),
                       ),
                     ),
-                  ),
 
-                  const Spacer(),
+                    const Spacer(),
 
-                  // PULSING DOTS
-                  PulsingDots(
-                    dotColor: AppColors.goldAccent(context),
-                    dotSize: 8.0,
-                  ),
-                  SizedBox(height: 48.h),
-                ],
+                    // PULSING DOTS
+                    PulsingDots(dotColor: AppColors.goldAccent, dotSize: 8.0),
+                    SizedBox(height: 48.h),
+                  ],
+                ),
               ),
             ),
           ],

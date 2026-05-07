@@ -3,6 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../../../core/utils/app_keys.dart';
+
 part 'splash_state.dart';
 
 @injectable
@@ -19,7 +21,7 @@ class SplashCubit extends Cubit<SplashState> {
       // Any other initialization logic can go here
     ]);
 
-    final bool onboardingDone = _prefs.getBool('onboarding_done') ?? false;
+    final bool onboardingDone = _prefs.getBool(AppKeys.onboardingKey) ?? false;
 
     if (onboardingDone) {
       emit(SplashNavigateToHome());

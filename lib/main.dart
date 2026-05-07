@@ -5,8 +5,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:sakeena_app/config/di/di.dart';
 import 'package:sakeena_app/config/routes/app_router.dart';
+import 'package:sakeena_app/core/utils/app_keys.dart';
 import 'package:sakeena_app/core/utils/app_strings.dart';
 import 'package:sakeena_app/core/utils/app_theme.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'core/theme/theme_cubit.dart';
 import 'features/auth/presentation/bloc/auth_bloc.dart';
@@ -15,6 +17,10 @@ import 'firebase_options.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // TODO: Temporary - Clear preferences to test onboarding
+  final SharedPreferences prefs = await SharedPreferences.getInstance();
+  await prefs.remove(AppKeys.onboardingKey);
 
   await EasyLocalization.ensureInitialized();
 

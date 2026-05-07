@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 class GeometricPatternPainter extends CustomPainter {
@@ -8,52 +10,60 @@ class GeometricPatternPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    const double tileSize = 55.0;
+    // Increased tile size for a more sophisticated look
+    const double tileSize = 70.0;
     final paint = Paint()
-      ..color = patternColor.withOpacity(opacity)
-      ..strokeWidth = 0.6
+      ..color = patternColor.withValues(alpha: opacity)
+      ..strokeWidth = 0.7
       ..style = PaintingStyle.stroke;
 
     canvas.clipRect(Offset.zero & size);
 
-    for (double y = -tileSize; y < size.height + tileSize; y += tileSize) {
-      for (double x = -tileSize; x < size.width + tileSize; x += tileSize) {
-        _drawHexagram(
+    for (double y = 0; y < size.height + tileSize; y += tileSize) {
+      for (double x = 0; x < size.width + tileSize; x += tileSize) {
+        // Draw 8-pointed Islamic stars (Rub el Hizb)
+        _drawIslamicStar(
           canvas,
           x + tileSize / 2,
           y + tileSize / 2,
-          tileSize * 0.38,
+          tileSize * 0.35,
           paint,
         );
       }
     }
   }
 
-  void _drawHexagram(
+  void _drawIslamicStar(
     Canvas canvas,
     double cx,
     double cy,
     double side,
     Paint paint,
   ) {
-    // Triangle 1 (pointing UP)
-    final path1 = Path()
-      ..moveTo(cx, cy - side)
-      ..lineTo(cx + side * 0.866, cy + side * 0.5)
-      ..lineTo(cx - side * 0.866, cy + side * 0.5)
-      ..close();
+    // An 8-pointed star can be drawn as two overlapping squares
+    // Square 1
+    final Rect rect1 = Rect.fromCenter(
+      center: Offset(cx, cy),
+      width: side * 2,
+      height: side * 2,
+    );
+    canvas.drawRect(rect1, paint);
 
-    // Triangle 2 (pointing DOWN)
-    final path2 = Path()
-      ..moveTo(cx, cy + side)
-      ..lineTo(cx + side * 0.866, cy - side * 0.5)
-      ..lineTo(cx - side * 0.866, cy - side * 0.5)
-      ..close();
-
-    canvas.drawPath(path1, paint);
-    canvas.drawPath(path2, paint);
+    // Square 2 (rotated 45 degrees)
+    canvas.save();
+    canvas.translate(cx, cy);
+    canvas.rotate(math.pi / 4);
+    final Rect rect2 = Rect.fromCenter(
+      center: Offset.zero,
+      width: side * 2,
+      height: side * 2,
+    );
+    canvas.drawRect(rect2, paint);
+    canvas.restore();
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+  bool shouldRepaint(covariant GeometricPatternPainter oldDelegate) =>
+      oldDelegate.patternColor != patternColor ||
+      oldDelegate.opacity != opacity;
 }

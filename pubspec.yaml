@@ -55,6 +55,7 @@ dependencies:
   google_sign_in: ^5.4.0
   easy_localization: ^3.0.1
   shared_preferences: ^2.2.3
+  smooth_page_indicator: ^1.1.0
 
 dev_dependencies:
   flutter_test:

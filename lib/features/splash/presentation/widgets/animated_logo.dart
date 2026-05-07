@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:sakeena_app/core/utils/app_assets.dart';
 
 class AnimatedLogo extends StatefulWidget {
   final double size;
@@ -52,7 +53,7 @@ class _AnimatedLogoState extends State<AnimatedLogo>
       child: ScaleTransition(
         scale: _scaleAnim,
         child: Image.asset(
-          'assets/images/logo.png',
+          AppImages.appImage,
           width: widget.size.w,
           height: widget.size.w,
           fit: BoxFit.contain,
