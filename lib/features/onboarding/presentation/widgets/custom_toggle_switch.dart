@@ -22,9 +22,7 @@ class CustomToggleSwitch extends StatelessWidget {
         height: 24.h,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(12.r),
-          color: value
-              ? AppColors.goldAccent(context)
-              : AppColors.outline(context),
+          color: value ? AppColors.goldAccent : AppColors.outline,
         ),
         child: AnimatedAlign(
           duration: const Duration(milliseconds: 200),

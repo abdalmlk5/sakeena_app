@@ -1,8 +1,8 @@
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:sakeena_app/core/utils/app_colors.dart';
+import 'package:sakeena_app/core/utils/app_strings.dart';
 import 'package:sakeena_app/core/utils/app_text_styles.dart';
 import 'package:sakeena_app/features/onboarding/presentation/cubit/onboarding_cubit.dart';
 import 'package:sakeena_app/features/onboarding/presentation/widgets/painters/location_painter.dart';
@@ -10,10 +10,7 @@ import 'package:sakeena_app/features/onboarding/presentation/widgets/painters/lo
 class LocationPage extends StatelessWidget {
   final double pageOffset;
 
-  const LocationPage({
-    super.key,
-    required this.pageOffset,
-  });
+  const LocationPage({super.key, required this.pageOffset});
 
   @override
   Widget build(BuildContext context) {
@@ -36,12 +33,12 @@ class LocationPage extends StatelessWidget {
             child: Transform.translate(
               offset: Offset(illustrationOffset, 0),
               child: Container(
-                color: AppColors.surface(context),
+                color: AppColors.surface,
                 child: CustomPaint(
                   painter: LocationPainter(
-                    primaryColor: AppColors.goldAccent(context),
-                    surfaceColor: AppColors.surface(context),
-                    containerColor: AppColors.surfaceContainer(context),
+                    primaryColor: AppColors.goldAccent,
+                    surfaceColor: AppColors.surface,
+                    containerColor: AppColors.surfaceContainer,
                   ),
                 ),
               ),
@@ -59,14 +56,16 @@ class LocationPage extends StatelessWidget {
                 children: [
                   SizedBox(height: 24.h),
                   Text(
-                    'ob2_title'.tr(),
+                    AppStrings.ob2Title,
                     style: AppTextStyles.headlineUI.copyWith(fontSize: 22.sp),
                     textAlign: TextAlign.center,
                   ),
                   SizedBox(height: 8.h),
                   Text(
-                    'ob2_subtitle'.tr(),
-                    style: AppTextStyles.bodyMediumGrey.copyWith(fontSize: 13.sp),
+                    AppStrings.ob2Subtitle,
+                    style: AppTextStyles.bodyMediumGrey.copyWith(
+                      fontSize: 13.sp,
+                    ),
                     textAlign: TextAlign.center,
                   ),
                   SizedBox(height: 32.h),
@@ -78,7 +77,7 @@ class LocationPage extends StatelessWidget {
                         children: [
                           _buildOptionCard(
                             context,
-                            title: 'ob2_option_gps'.tr(),
+                            title: AppStrings.ob2OptionGps,
                             icon: Icons.my_location_rounded,
                             isSelected: state.locationChoice == 0,
                             onTap: () => cubit.setLocationChoice(0),
@@ -86,7 +85,7 @@ class LocationPage extends StatelessWidget {
                           SizedBox(height: 12.h),
                           _buildOptionCard(
                             context,
-                            title: 'ob2_option_manual'.tr(),
+                            title: AppStrings.ob2OptionManual,
                             icon: Icons.search_rounded,
                             isSelected: state.locationChoice == 1,
                             onTap: () => cubit.setLocationChoice(1),
@@ -118,17 +117,17 @@ class LocationPage extends StatelessWidget {
         duration: const Duration(milliseconds: 250),
         height: 58.h,
         decoration: BoxDecoration(
-          color: AppColors.surface(context),
+          color: AppColors.surface,
           borderRadius: BorderRadius.circular(14.r),
           border: Border.all(
-            color: isSelected ? AppColors.goldAccent(context) : AppColors.outline(context),
+            color: isSelected ? AppColors.goldAccent : AppColors.outline,
             width: isSelected ? 1.5 : 0.5,
           ),
         ),
         padding: EdgeInsets.symmetric(horizontal: 16.w),
         child: Row(
           children: [
-            Icon(icon, color: AppColors.goldAccent(context), size: 22.r),
+            Icon(icon, color: AppColors.goldAccent, size: 22.r),
             SizedBox(width: 12.w),
             Expanded(
               child: Text(
@@ -160,14 +159,14 @@ class _SelectionBadge extends StatelessWidget {
       duration: const Duration(milliseconds: 200),
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: isSelected ? AppColors.goldAccent(context) : Colors.transparent,
+        color: isSelected ? AppColors.goldAccent : Colors.transparent,
         border: Border.all(
-          color: isSelected ? AppColors.goldAccent(context) : AppColors.outline(context),
+          color: isSelected ? AppColors.goldAccent : AppColors.outline,
           width: 1.5,
         ),
       ),
       child: isSelected
-          ? Icon(Icons.check, size: 12.r, color: AppColors.background(context))
+          ? Icon(Icons.check, size: 12.r, color: AppColors.background)
           : null,
     );
   }

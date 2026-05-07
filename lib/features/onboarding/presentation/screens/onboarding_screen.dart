@@ -1,8 +1,8 @@
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:sakeena_app/core/utils/app_colors.dart';
+import 'package:sakeena_app/core/utils/app_strings.dart';
 import 'package:sakeena_app/core/utils/app_text_styles.dart';
 import 'package:sakeena_app/features/onboarding/presentation/cubit/onboarding_cubit.dart';
 import 'package:sakeena_app/features/onboarding/presentation/pages/location_page.dart';
@@ -27,7 +27,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   @override
   void initState() {
     super.initState();
-    _pageController = PageController();
+    final initialPage = context.read<OnboardingCubit>().state.currentPage;
+    _pageController = PageController(initialPage: initialPage);
+    _pageOffset = initialPage.toDouble();
     _pageController.addListener(() {
       if (_pageController.hasClients) {
         setState(() {
@@ -48,15 +50,15 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     final cubit = context.read<OnboardingCubit>();
 
     return Scaffold(
-      backgroundColor: AppColors.background(context),
+      backgroundColor: AppColors.background,
       body: Stack(
         children: [
           // LAYER 1 — GEOMETRIC BACKGROUND
           Positioned.fill(
             child: CustomPaint(
               painter: GeometricPatternPainter(
-                patternColor: AppColors.goldAccent(context),
-                opacity: 0.05,
+                patternColor: AppColors.goldAccent,
+                opacity: AppColors.isDark ? 0.05 : 0.12,
               ),
             ),
           ),
@@ -81,9 +83,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             right: 0,
             child: SafeArea(
               child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 24.w, top: 12.h),
+                padding: EdgeInsets.only(left: 24.w, right: 24.w, top: 12.h),
                 child: BlocBuilder<OnboardingCubit, OnboardingState>(
-                  buildWhen: (previous, current) => previous.currentPage != current.currentPage,
+                  buildWhen: (previous, current) =>
+                      previous.currentPage != current.currentPage ||
+                      previous.selectedLanguage != current.selectedLanguage,
                   builder: (context, state) {
                     return Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -97,10 +101,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           child: TextButton(
                             onPressed: () => cubit.skip(context),
                             style: TextButton.styleFrom(
-                              foregroundColor: AppColors.onSurfaceVariantDim(context),
-                              textStyle: AppTextStyles.labelSmall.copyWith(fontSize: 13.sp),
+                              foregroundColor: AppColors.onSurfaceVariantDim,
+                              textStyle: AppTextStyles.labelSmall.copyWith(
+                                fontSize: 13.sp,
+                              ),
                             ),
-                            child: Text('onboarding_skip'.tr()),
+                            child: Text(AppStrings.onboardingSkip),
                           ),
                         ),
 
@@ -113,8 +119,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             dotWidth: 7.w,
                             expansionFactor: 2.8,
                             spacing: 5.w,
-                            activeDotColor: AppColors.goldAccent(context),
-                            dotColor: AppColors.outline(context),
+                            activeDotColor: AppColors.goldAccent,
+                            dotColor: AppColors.outline,
                           ),
                         ),
                       ],

@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:easy_localization/easy_localization.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -8,13 +9,16 @@ import 'package:injectable/injectable.dart';
 import 'package:sakeena_app/core/theme/theme_cubit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../../../core/utils/app_keys.dart';
+
 part 'onboarding_state.dart';
 
-@injectable
+@lazySingleton
 class OnboardingCubit extends Cubit<OnboardingState> {
   final SharedPreferences _prefs;
 
-  OnboardingCubit(this._prefs) : super(OnboardingState.initial());
+  OnboardingCubit(this._prefs)
+    : super(OnboardingState.initial(theme: ThemeCubit.I.state));
 
   void nextPage() =>
       emit(state.copyWith(currentPage: min(state.currentPage + 1, 3)));
@@ -36,7 +40,15 @@ class OnboardingCubit extends Cubit<OnboardingState> {
   void toggleNotifIqama() =>
       emit(state.copyWith(notifIqama: !state.notifIqama));
 
-  void setTheme(ThemeMode mode) => emit(state.copyWith(selectedTheme: mode));
+  void setTheme(ThemeMode mode) {
+    emit(state.copyWith(selectedTheme: mode));
+    _applyTheme();
+  }
+
+  void setLanguage(BuildContext context, Locale locale) {
+    emit(state.copyWith(selectedLanguage: locale));
+    context.setLocale(locale);
+  }
 
   Future<void> completeOnboarding(BuildContext context) async {
     await _savePreferences();
@@ -56,11 +68,11 @@ class OnboardingCubit extends Cubit<OnboardingState> {
   }
 
   Future<void> _savePreferences() async {
-    await _prefs.setBool('onboarding_done', true);
-    await _prefs.setInt('location_choice', state.locationChoice);
-    await _prefs.setBool('notif_adhan', state.notifAdhan);
-    await _prefs.setBool('notif_pre_adhan', state.notifPreAdhan);
-    await _prefs.setBool('notif_iqama', state.notifIqama);
+    await _prefs.setBool(AppKeys.onboardingKey, true);
+    await _prefs.setInt(AppKeys.locationChoiceKey, state.locationChoice);
+    await _prefs.setBool(AppKeys.notifAdhanKey, state.notifAdhan);
+    await _prefs.setBool(AppKeys.notifPreAdhanKey, state.notifPreAdhan);
+    await _prefs.setBool(AppKeys.notifIqamaKey, state.notifIqama);
   }
 
   void _applyTheme() {

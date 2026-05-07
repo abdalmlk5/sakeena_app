@@ -7,6 +7,7 @@ class OnboardingState extends Equatable {
   final bool notifPreAdhan;
   final bool notifIqama;
   final ThemeMode selectedTheme;
+  final Locale selectedLanguage;
 
   const OnboardingState({
     required this.currentPage,
@@ -15,16 +16,18 @@ class OnboardingState extends Equatable {
     required this.notifPreAdhan,
     required this.notifIqama,
     required this.selectedTheme,
+    required this.selectedLanguage,
   });
 
-  factory OnboardingState.initial() {
-    return const OnboardingState(
+  factory OnboardingState.initial({ThemeMode? theme, Locale? locale}) {
+    return OnboardingState(
       currentPage: 0,
       locationChoice: 0,
       notifAdhan: true,
       notifPreAdhan: true,
       notifIqama: true,
-      selectedTheme: ThemeMode.dark,
+      selectedTheme: theme ?? ThemeMode.dark,
+      selectedLanguage: locale ?? const Locale('en'),
     );
   }
 
@@ -35,6 +38,7 @@ class OnboardingState extends Equatable {
     bool? notifPreAdhan,
     bool? notifIqama,
     ThemeMode? selectedTheme,
+    Locale? selectedLanguage,
   }) {
     return OnboardingState(
       currentPage: currentPage ?? this.currentPage,
@@ -43,6 +47,7 @@ class OnboardingState extends Equatable {
       notifPreAdhan: notifPreAdhan ?? this.notifPreAdhan,
       notifIqama: notifIqama ?? this.notifIqama,
       selectedTheme: selectedTheme ?? this.selectedTheme,
+      selectedLanguage: selectedLanguage ?? this.selectedLanguage,
     );
   }
 
@@ -54,5 +59,6 @@ class OnboardingState extends Equatable {
     notifPreAdhan,
     notifIqama,
     selectedTheme,
+    selectedLanguage,
   ];
 }

@@ -20,12 +20,12 @@ class WelcomePainter extends CustomPainter {
 
     // ── SOFT GLOW AT TOP-CENTER ──
     final glowPaint1 = Paint()
-      ..color = layerColor.withOpacity(0.5)
+      ..color = layerColor.withValues(alpha: 0.5)
       ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 50);
     canvas.drawCircle(Offset(cx, 0), size.width * 0.45, glowPaint1);
 
     final glowPaint2 = Paint()
-      ..color = layerColor.withOpacity(0.35)
+      ..color = layerColor.withValues(alpha: 0.35)
       ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 35);
     canvas.drawCircle(Offset(cx, 0), size.width * 0.28, glowPaint2);
 
@@ -33,7 +33,7 @@ class WelcomePainter extends CustomPainter {
     final Offset crescentCenter = Offset(cx, size.height * 0.20);
     const double outerRadius = 22.0;
     final paint = Paint()
-      ..color = primaryColor.withOpacity(0.90)
+      ..color = primaryColor.withValues(alpha: 0.90)
       ..style = PaintingStyle.fill;
 
     canvas.drawCircle(crescentCenter, outerRadius, paint);
@@ -52,7 +52,7 @@ class WelcomePainter extends CustomPainter {
     canvas.drawCircle(
       Offset(cx + 28, size.height * 0.13),
       4.0,
-      Paint()..color = primaryColor.withOpacity(0.80),
+      Paint()..color = primaryColor.withValues(alpha: 0.80),
     );
 
     // ── 6 SCATTERED SMALL DOTS ──
@@ -68,7 +68,7 @@ class WelcomePainter extends CustomPainter {
       canvas.drawCircle(
         Offset(size.width * dot.dx, size.height * dot.dy),
         2.0,
-        Paint()..color = primaryColor.withOpacity(0.45),
+        Paint()..color = primaryColor.withValues(alpha: 0.45),
       );
     }
 
@@ -129,7 +129,7 @@ class WelcomePainter extends CustomPainter {
     canvas.drawCircle(
       Offset(crCx, crCy),
       3.5,
-      Paint()..color = primaryColor.withOpacity(0.65),
+      Paint()..color = primaryColor.withValues(alpha: 0.65),
     );
     canvas.drawCircle(
       Offset(crCx + 1.5, crCy - 1.5),
@@ -155,7 +155,7 @@ class WelcomePainter extends CustomPainter {
     canvas.drawCircle(
       Offset(crCxR, crCy),
       3.5,
-      Paint()..color = primaryColor.withOpacity(0.65),
+      Paint()..color = primaryColor.withValues(alpha: 0.65),
     );
     canvas.drawCircle(
       Offset(crCxR + 1.5, crCy - 1.5),
@@ -195,5 +195,8 @@ class WelcomePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+  bool shouldRepaint(covariant WelcomePainter oldDelegate) =>
+      oldDelegate.primaryColor != primaryColor ||
+      oldDelegate.surfaceColor != surfaceColor ||
+      oldDelegate.layerColor != layerColor;
 }

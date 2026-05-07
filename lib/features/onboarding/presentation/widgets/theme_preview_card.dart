@@ -47,10 +47,10 @@ class ThemePreviewCard extends StatelessWidget {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16.r),
           border: Border.all(
-            color: isSelected ? AppColors.goldAccent(context) : AppColors.outline(context),
+            color: isSelected ? AppColors.goldAccent : AppColors.outline,
             width: isSelected ? 1.5 : 0.5,
           ),
-          color: AppColors.surface(context),
+          color: AppColors.surface,
         ),
         child: Column(
           children: [
@@ -73,13 +73,13 @@ class ThemePreviewCard extends StatelessWidget {
                       Container(
                         width: 32.w,
                         height: 3.h,
-                        color: textColor.withOpacity(0.4),
+                        color: textColor.withValues(alpha: 0.4),
                       ),
                       SizedBox(height: 4.h),
                       Container(
                         width: 24.w,
                         height: 3.h,
-                        color: textColor.withOpacity(0.25),
+                        color: textColor.withValues(alpha: 0.25),
                       ),
                     ],
                   ),
@@ -94,7 +94,9 @@ class ThemePreviewCard extends StatelessWidget {
                   label,
                   style: AppTextStyles.labelSmall.copyWith(
                     fontSize: 12.sp,
-                    color: isSelected ? AppColors.goldAccent(context) : AppColors.onSurfaceVariant(context),
+                    color: isSelected
+                        ? AppColors.goldAccent
+                        : AppColors.onSurfaceVariant,
                   ),
                 ),
               ),

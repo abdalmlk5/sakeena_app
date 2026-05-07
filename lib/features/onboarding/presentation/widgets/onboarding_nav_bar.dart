@@ -1,7 +1,7 @@
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:sakeena_app/core/utils/app_colors.dart';
+import 'package:sakeena_app/core/utils/app_strings.dart';
 import 'package:sakeena_app/core/utils/app_text_styles.dart';
 
 class OnboardingNavBar extends StatelessWidget {
@@ -20,7 +20,7 @@ class OnboardingNavBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 24.w, bottom: 24.h),
+        padding: EdgeInsets.only(left: 24.w, right: 24.w, bottom: 24.h),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -35,8 +35,8 @@ class OnboardingNavBar extends StatelessWidget {
                   onPressed: onNext,
                   child: Text(
                     currentPage == 3
-                        ? 'onboarding_done'.tr()
-                        : 'onboarding_next'.tr(),
+                        ? AppStrings.onboardingDone
+                        : AppStrings.onboardingNext,
                   ),
                 ),
               ),
@@ -50,12 +50,11 @@ class OnboardingNavBar extends StatelessWidget {
               child: TextButton(
                 onPressed: currentPage > 0 ? onBack : null,
                 style: TextButton.styleFrom(
-                  foregroundColor: AppColors.onSurfaceVariantDim(context),
+                  foregroundColor: AppColors.onSurfaceVariantDim,
                   textStyle: AppTextStyles.labelSmall.copyWith(fontSize: 13.sp),
                 ),
                 child: Text(
-                  '← ' +
-                      (context.locale.languageCode == 'ar' ? 'السابق' : 'Back'),
+                  currentPage > 0 ? '← ${AppStrings.onboardingBack}' : '',
                 ),
               ),
             ),

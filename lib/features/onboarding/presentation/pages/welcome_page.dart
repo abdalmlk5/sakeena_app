@@ -1,8 +1,11 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:sakeena_app/core/utils/app_colors.dart';
+import 'package:sakeena_app/core/utils/app_strings.dart';
 import 'package:sakeena_app/core/utils/app_text_styles.dart';
+import 'package:sakeena_app/features/onboarding/presentation/cubit/onboarding_cubit.dart';
 import 'package:sakeena_app/features/onboarding/presentation/widgets/painters/welcome_painter.dart';
 
 class WelcomePage extends StatelessWidget {
@@ -30,12 +33,12 @@ class WelcomePage extends StatelessWidget {
             child: Transform.translate(
               offset: Offset(illustrationOffset, 0),
               child: Container(
-                color: AppColors.surface(context),
+                color: AppColors.surface,
                 child: CustomPaint(
                   painter: WelcomePainter(
-                    primaryColor: AppColors.goldAccent(context),
-                    surfaceColor: AppColors.surface(context),
-                    layerColor: AppColors.surfaceLayer(context),
+                    primaryColor: AppColors.goldAccent,
+                    surfaceColor: AppColors.surface,
+                    layerColor: AppColors.surfaceLayer,
                   ),
                 ),
               ),
@@ -53,23 +56,23 @@ class WelcomePage extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                    'ob1_title'.tr(),
+                    AppStrings.ob1Title,
                     style:
                         (context.locale.languageCode == 'ar'
                                 ? AppTextStyles.displaySpiritual
                                 : AppTextStyles.headlineUI)
                             .copyWith(
                               fontSize: 26.sp,
-                              color: AppColors.onSurface(context),
+                              color: AppColors.onSurface,
                             ),
                     textAlign: TextAlign.center,
                   ),
                   SizedBox(height: 14.h),
                   Text(
-                    'ob1_subtitle'.tr(),
+                    AppStrings.ob1Subtitle,
                     style: AppTextStyles.bodyMediumGrey.copyWith(
                       fontSize: 14.sp,
-                      color: AppColors.onSurfaceVariantDim(context),
+                      color: AppColors.onSurfaceVariantDim,
                     ),
                     textAlign: TextAlign.center,
                   ),

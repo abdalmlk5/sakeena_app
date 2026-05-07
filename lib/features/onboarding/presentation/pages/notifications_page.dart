@@ -1,8 +1,8 @@
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:sakeena_app/core/utils/app_colors.dart';
+import 'package:sakeena_app/core/utils/app_strings.dart';
 import 'package:sakeena_app/core/utils/app_text_styles.dart';
 import 'package:sakeena_app/features/onboarding/presentation/cubit/onboarding_cubit.dart';
 import 'package:sakeena_app/features/onboarding/presentation/widgets/custom_toggle_switch.dart';
@@ -11,10 +11,7 @@ import 'package:sakeena_app/features/onboarding/presentation/widgets/painters/no
 class NotificationsPage extends StatelessWidget {
   final double pageOffset;
 
-  const NotificationsPage({
-    super.key,
-    required this.pageOffset,
-  });
+  const NotificationsPage({super.key, required this.pageOffset});
 
   @override
   Widget build(BuildContext context) {
@@ -37,12 +34,12 @@ class NotificationsPage extends StatelessWidget {
             child: Transform.translate(
               offset: Offset(illustrationOffset, 0),
               child: Container(
-                color: AppColors.surface(context),
+                color: AppColors.surface,
                 child: CustomPaint(
                   painter: NotificationPainter(
-                    primaryColor: AppColors.goldAccent(context),
-                    surfaceColor: AppColors.surface(context),
-                    containerColor: AppColors.surfaceContainer(context),
+                    primaryColor: AppColors.goldAccent,
+                    surfaceColor: AppColors.surface,
+                    containerColor: AppColors.surfaceContainer,
                   ),
                 ),
               ),
@@ -60,14 +57,16 @@ class NotificationsPage extends StatelessWidget {
                 children: [
                   SizedBox(height: 24.h),
                   Text(
-                    'ob3_title'.tr(),
+                    AppStrings.ob3Title,
                     style: AppTextStyles.headlineUI.copyWith(fontSize: 22.sp),
                     textAlign: TextAlign.center,
                   ),
                   SizedBox(height: 8.h),
                   Text(
-                    'ob3_subtitle'.tr(),
-                    style: AppTextStyles.bodyMediumGrey.copyWith(fontSize: 13.sp),
+                    AppStrings.ob3Subtitle,
+                    style: AppTextStyles.bodyMediumGrey.copyWith(
+                      fontSize: 13.sp,
+                    ),
                     textAlign: TextAlign.center,
                   ),
                   SizedBox(height: 24.h),
@@ -78,17 +77,17 @@ class NotificationsPage extends StatelessWidget {
                       return Column(
                         children: [
                           _NotifToggleRow(
-                            label: 'ob3_notif_adhan'.tr(),
+                            label: AppStrings.ob3NotifAdhan,
                             value: state.notifAdhan,
                             onChanged: (_) => cubit.toggleNotifAdhan(),
                           ),
                           _NotifToggleRow(
-                            label: 'ob3_notif_pre'.tr(),
+                            label: AppStrings.ob3NotifPre,
                             value: state.notifPreAdhan,
                             onChanged: (_) => cubit.toggleNotifPreAdhan(),
                           ),
                           _NotifToggleRow(
-                            label: 'ob3_notif_iqama'.tr(),
+                            label: AppStrings.ob3NotifIqama,
                             value: state.notifIqama,
                             onChanged: (_) => cubit.toggleNotifIqama(),
                           ),
@@ -99,10 +98,12 @@ class NotificationsPage extends StatelessWidget {
 
                   SizedBox(height: 12.h),
                   Text(
-                    'ob3_note'.tr(),
+                    AppStrings.ob3Note,
                     style: AppTextStyles.labelSmall.copyWith(
                       fontSize: 12.sp,
-                      color: AppColors.onSurfaceVariantDim(context).withOpacity(0.6),
+                      color: AppColors.onSurfaceVariantDim.withValues(
+                        alpha: 0.6,
+                      ),
                     ),
                     textAlign: TextAlign.center,
                   ),
@@ -134,9 +135,9 @@ class _NotifToggleRow extends StatelessWidget {
       height: 54.h,
       margin: EdgeInsets.only(bottom: 10.h),
       decoration: BoxDecoration(
-        color: AppColors.surface(context),
+        color: AppColors.surface,
         borderRadius: BorderRadius.circular(12.r),
-        border: Border.all(color: AppColors.outline(context), width: 0.5),
+        border: Border.all(color: AppColors.outline, width: 0.5),
       ),
       padding: EdgeInsets.symmetric(horizontal: 16.w),
       child: Row(

@@ -1,4 +1,5 @@
 import 'dart:math';
+
 import 'package:flutter/material.dart';
 
 class LocationPainter extends CustomPainter {
@@ -33,7 +34,7 @@ class LocationPainter extends CustomPainter {
         sweepAngle,
         false,
         Paint()
-          ..color = primaryColor.withOpacity(0.20)
+          ..color = primaryColor.withValues(alpha: 0.20)
           ..strokeWidth = 1.0
           ..style = PaintingStyle.stroke,
       );
@@ -44,7 +45,7 @@ class LocationPainter extends CustomPainter {
       Offset(cx, cy),
       minDim * 0.28,
       Paint()
-        ..color = primaryColor.withOpacity(0.15)
+        ..color = primaryColor.withValues(alpha: 0.15)
         ..strokeWidth = 0.5
         ..style = PaintingStyle.stroke,
     );
@@ -63,7 +64,7 @@ class LocationPainter extends CustomPainter {
     final double pinTopY = cy - 36;
     const double pinHalfW = 22.0;
     const double arcRadius = pinHalfW;
-    const double arcCenterY = pinTopY + arcRadius;
+    final double arcCenterY = pinTopY + arcRadius;
 
     final Path pin = Path();
     pin.addArc(
@@ -108,7 +109,7 @@ class LocationPainter extends CustomPainter {
     const double diamondSize = 5.0;
     final double textRadius = minDim * 0.46;
     final diamondPaint = Paint()
-      ..color = primaryColor.withOpacity(0.3)
+      ..color = primaryColor.withValues(alpha: 0.3)
       ..style = PaintingStyle.fill;
 
     final positions = [
@@ -135,5 +136,8 @@ class LocationPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+  bool shouldRepaint(covariant LocationPainter oldDelegate) =>
+      oldDelegate.primaryColor != primaryColor ||
+      oldDelegate.surfaceColor != surfaceColor ||
+      oldDelegate.containerColor != containerColor;
 }

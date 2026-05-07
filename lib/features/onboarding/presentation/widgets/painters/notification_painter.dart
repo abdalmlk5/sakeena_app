@@ -24,7 +24,7 @@ class NotificationPainter extends CustomPainter {
       Offset(cx, cy),
       minDim * 0.36,
       Paint()
-        ..color = primaryColor.withOpacity(0.12)
+        ..color = primaryColor.withValues(alpha: 0.12)
         ..strokeWidth = 1.0
         ..style = PaintingStyle.stroke,
     );
@@ -122,15 +122,15 @@ class NotificationPainter extends CustomPainter {
 
     final arcPaints = [
       Paint()
-        ..color = primaryColor.withOpacity(0.48)
+        ..color = primaryColor.withValues(alpha: 0.48)
         ..strokeWidth = 2.0
         ..style = PaintingStyle.stroke,
       Paint()
-        ..color = primaryColor.withOpacity(0.48)
+        ..color = primaryColor.withValues(alpha: 0.48)
         ..strokeWidth = 1.5
         ..style = PaintingStyle.stroke,
       Paint()
-        ..color = primaryColor.withOpacity(0.48)
+        ..color = primaryColor.withValues(alpha: 0.48)
         ..strokeWidth = 1.0
         ..style = PaintingStyle.stroke,
     ];
@@ -149,5 +149,8 @@ class NotificationPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+  bool shouldRepaint(covariant NotificationPainter oldDelegate) =>
+      oldDelegate.primaryColor != primaryColor ||
+      oldDelegate.surfaceColor != surfaceColor ||
+      oldDelegate.containerColor != containerColor;
 }

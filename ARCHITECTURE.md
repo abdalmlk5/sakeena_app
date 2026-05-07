@@ -45,15 +45,24 @@ We follow a feature-based Clean Architecture structure.
 ### Localization (Multi-language Support)
 - **Library:** `easy_localization`.
 - **System:** JSON-based translations found in `assets/translations/`.
-- **Rule:** All UI strings must be placed in `AppStrings` as getters that call the `.tr()` extension.
+- **Rules:**
+  - All UI strings must be placed in `AppStrings` as getters that call the `.tr()` extension.
+  - **Reactivity:** UI components in complex flows (like Onboarding) must be wrapped in `BlocBuilder` reacting to `selectedLanguage` to ensure instant visual updates of text and font styles without waiting for a full app rebuild.
+
+### Onboarding System
+- **Pattern:** Managed by `OnboardingCubit` (marked as `@lazySingleton`).
+- **Persistence:** User choices (Theme, Language, Notifications, Location) are persisted to `SharedPreferences` via `AppKeys`.
+- **State Preservation:** The Cubit is injected into `AppRouter` and provided via `BlocProvider.value` to ensure state is maintained even when the `MaterialApp` refreshes due to theme or language changes.
+- **UI Interaction:** Uses `PageController` synced with Cubit state; `initialPage` is derived from the current state to prevent resets.
 
 ### Authentication & Profile Sync
 - **OAuth Providers:** For Google Sign-In, the repository must retrieve both `idToken` and `accessToken` (via `authorizationClient`).
 - **Profile Synchronization:** Upon any successful login (Email or OAuth), the system must ensure a corresponding user document exists in the `users` Firestore collection.
+- **Persistence:** Auth status and tokens are managed via `CacheHelper` using `flutter_secure_storage`.
 
 ### Data Persistence (Cache)
-- **Library:** `flutter_secure_storage` via `CacheHelper`.
-- **Rule:** Use `AppKeys` for all storage keys.
+- **Library:** `flutter_secure_storage` (Auth) and `shared_preferences` (Settings).
+- **Rule:** Use `AppKeys` for all storage and cache keys. NO hardcoded string keys allowed in DataSources or Cubits.
 
 ### Error Handling & API Responses
 - **Failure System:** Unified system (`ServerFailure`, `AuthFailure`, etc.).
