@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../theme/theme_cubit.dart';
 
-bool get _isDark => ThemeCubit.I.isDark;
-
 abstract class AppDarkColors {
   // ─── Background & Surface ───
   static const Color background = Color(0xFF0B1C2E); // deep navy
@@ -38,7 +36,6 @@ abstract class AppDarkColors {
   static const Color outlineVariant = Color(0xFF1F2E40); // borderSoft
   static const Color divider = Color(0xFF1B2A3A);
 
-  // ─── Gradients ───
   static const LinearGradient primaryGradient = LinearGradient(
     colors: [Color(0xFF0B1C2E), Color(0xFF162A3D)],
     begin: Alignment.topCenter,
@@ -81,70 +78,61 @@ abstract class AppLightColors {
   );
 }
 
-/// Helper that returns the appropriate color based on current [Theme]
+/// Centralized color manager that switches between themes dynamically.
 abstract class AppColors {
+  /// Returns the current brightness state from [ThemeCubit].
+  static bool get isDark => ThemeCubit.I.isDark;
+
+  static Color _pick(Color dark, Color light) => isDark ? dark : light;
+
   static Color get background =>
-      _isDark ? AppDarkColors.background : AppLightColors.background;
-
+      _pick(AppDarkColors.background, AppLightColors.background);
   static Color get surface =>
-      _isDark ? AppDarkColors.surface : AppLightColors.surface;
-
-  static Color get surfaceContainer => _isDark
-      ? AppDarkColors.surfaceContainer
-      : AppLightColors.surfaceContainer;
-
+      _pick(AppDarkColors.surface, AppLightColors.surface);
+  static Color get surfaceContainer =>
+      _pick(AppDarkColors.surfaceContainer, AppLightColors.surfaceContainer);
   static Color get surfaceLayer =>
-      _isDark ? AppDarkColors.surfaceLayer : AppLightColors.surfaceLayer;
+      _pick(AppDarkColors.surfaceLayer, AppLightColors.surfaceLayer);
 
   static Color get onSurface =>
-      _isDark ? AppDarkColors.onSurface : AppLightColors.onSurface;
-
-  static Color get onSurfaceVariant => _isDark
-      ? AppDarkColors.onSurfaceVariant
-      : AppLightColors.onSurfaceVariant;
-
-  static Color get onSurfaceVariantDim => _isDark
-      ? AppDarkColors.onSurfaceVariantDim
-      : AppLightColors.onSurfaceVariantDim;
-
+      _pick(AppDarkColors.onSurface, AppLightColors.onSurface);
+  static Color get onSurfaceVariant =>
+      _pick(AppDarkColors.onSurfaceVariant, AppLightColors.onSurfaceVariant);
+  static Color get onSurfaceVariantDim => _pick(
+    AppDarkColors.onSurfaceVariantDim,
+    AppLightColors.onSurfaceVariantDim,
+  );
   static Color get disabled =>
-      _isDark ? AppDarkColors.disabled : AppLightColors.disabled;
+      _pick(AppDarkColors.disabled, AppLightColors.disabled);
 
   static Color get goldAccent =>
-      _isDark ? AppDarkColors.goldAccent : AppLightColors.goldAccent;
-
+      _pick(AppDarkColors.goldAccent, AppLightColors.goldAccent);
   static Color get goldAccentSoft =>
-      _isDark ? AppDarkColors.goldAccentSoft : AppLightColors.goldAccentSoft;
-
+      _pick(AppDarkColors.goldAccentSoft, AppLightColors.goldAccentSoft);
   static Color get goldAccentDark =>
-      _isDark ? AppDarkColors.goldAccentDark : AppLightColors.goldAccentDark;
+      _pick(AppDarkColors.goldAccentDark, AppLightColors.goldAccentDark);
 
   static Color get spiritualLight =>
-      _isDark ? AppDarkColors.spiritualLight : AppLightColors.spiritualLight;
-
+      _pick(AppDarkColors.spiritualLight, AppLightColors.spiritualLight);
   static Color get spiritualBlue =>
-      _isDark ? AppDarkColors.spiritualBlue : AppLightColors.spiritualBlue;
-
+      _pick(AppDarkColors.spiritualBlue, AppLightColors.spiritualBlue);
   static Color get spiritualGlow =>
-      _isDark ? AppDarkColors.spiritualGlow : AppLightColors.spiritualGlow;
+      _pick(AppDarkColors.spiritualGlow, AppLightColors.spiritualGlow);
 
   static Color get success =>
-      _isDark ? AppDarkColors.success : AppLightColors.success;
-
+      _pick(AppDarkColors.success, AppLightColors.success);
   static Color get warning =>
-      _isDark ? AppDarkColors.warning : AppLightColors.warning;
-
-  static Color get error =>
-      _isDark ? AppDarkColors.error : AppLightColors.error;
-
-  static Color get info => _isDark ? AppDarkColors.info : AppLightColors.info;
+      _pick(AppDarkColors.warning, AppLightColors.warning);
+  static Color get error => _pick(AppDarkColors.error, AppLightColors.error);
+  static Color get info => _pick(AppDarkColors.info, AppLightColors.info);
 
   static Color get outline =>
-      _isDark ? AppDarkColors.outline : AppLightColors.outline;
-
+      _pick(AppDarkColors.outline, AppLightColors.outline);
   static Color get outlineVariant =>
-      _isDark ? AppDarkColors.outlineVariant : AppLightColors.outlineVariant;
-
+      _pick(AppDarkColors.outlineVariant, AppLightColors.outlineVariant);
   static Color get divider =>
-      _isDark ? AppDarkColors.divider : AppLightColors.divider;
+      _pick(AppDarkColors.divider, AppLightColors.divider);
+
+  static LinearGradient get primaryGradient =>
+      isDark ? AppDarkColors.primaryGradient : AppLightColors.primaryGradient;
 }
