@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:sakeena_app/core/utils/app_keys.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class ThemeCubit extends Cubit<ThemeMode> {
-  static const _key = 'theme_mode';
-
   ThemeCubit._internal() : super(ThemeMode.dark);
 
   static final ThemeCubit instance = ThemeCubit._internal();
@@ -13,7 +12,7 @@ class ThemeCubit extends Cubit<ThemeMode> {
 
   Future<void> init() async {
     final prefs = await SharedPreferences.getInstance();
-    final saved = prefs.getString(_key);
+    final saved = prefs.getString(AppKeys.themeModeKey);
 
     if (saved == 'light') {
       emit(ThemeMode.light);
@@ -26,7 +25,7 @@ class ThemeCubit extends Cubit<ThemeMode> {
 
   Future<void> _save(String value) async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(_key, value);
+    await prefs.setString(AppKeys.themeModeKey, value);
   }
 
   Future<void> setDark() async {
@@ -52,5 +51,11 @@ class ThemeCubit extends Cubit<ThemeMode> {
     }
   }
 
-  bool get isDark => state == ThemeMode.dark;
+  bool get isDark {
+    if (state == ThemeMode.system) {
+      return WidgetsBinding.instance.platformDispatcher.platformBrightness ==
+          Brightness.dark;
+    }
+    return state == ThemeMode.dark;
+  }
 }

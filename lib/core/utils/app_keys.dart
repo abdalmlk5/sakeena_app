@@ -8,4 +8,5 @@ abstract class AppKeys {
   static const String tokenKey = 'token';
   static const String isLoggedInKey = 'isLoggedIn';
   static const String userDataKey = 'userData';
+  static const themeModeKey = 'theme_mode';
 }
