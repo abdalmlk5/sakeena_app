@@ -63,6 +63,7 @@ class SakeenaApp extends StatelessWidget {
           return BlocBuilder<ThemeCubit, ThemeMode>(
             builder: (context, themeMode) {
               return MaterialApp.router(
+                key: ValueKey(themeMode),
                 title: AppStrings.appName,
                 debugShowCheckedModeBanner: false,
 
