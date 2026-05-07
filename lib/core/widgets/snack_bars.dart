@@ -26,7 +26,7 @@ class SnackBars {
       SnackBar(
         content: Row(
           children: [
-            const Icon(Icons.error, color: AppColors.onSurface),
+            Icon(Icons.error, color: AppColors.onSurface),
             const SizedBox(width: 10),
             Expanded(child: Text(message)),
           ],

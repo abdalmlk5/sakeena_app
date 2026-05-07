@@ -67,7 +67,10 @@ class _LoginPageState extends State<LoginPage> {
                 ),
                 SizedBox(height: 16.h),
                 // App Logo Name
-                Text(AppStrings.appName, style: AppTextStyles.displayLargeGoldSerif),
+                Text(
+                  AppStrings.appName,
+                  style: AppTextStyles.displayLargeGoldSerif,
+                ),
                 SizedBox(height: 40.h),
                 // Login Card
                 Container(
@@ -103,7 +106,6 @@ class _LoginPageState extends State<LoginPage> {
                           labelText: AppStrings.email,
                           hintText: AppStrings.emailHint,
                           prefixIcon: const Icon(Icons.email_outlined),
-                          keyboardType: TextInputType.emailAddress,
                           validator: AppValidations.validateEmail,
                         ),
                         SizedBox(height: 24.h),
@@ -112,7 +114,7 @@ class _LoginPageState extends State<LoginPage> {
                           controller: _passwordController,
                           labelText: AppStrings.password,
                           hintText: AppStrings.passwordHint,
-                          isPassword: true,
+                          obscureText: true,
                           prefixIcon: const Icon(Icons.lock_outline),
                           validator: (value) => AppValidations.required(
                             value,
@@ -133,7 +135,7 @@ class _LoginPageState extends State<LoginPage> {
                         BlocBuilder<AuthBloc, AuthState>(
                           builder: (context, state) {
                             if (state.status is LoadingState) {
-                              return const Center(
+                              return Center(
                                 child: CircularProgressIndicator(
                                   color: AppColors.goldAccent,
                                 ),
@@ -161,7 +163,7 @@ class _LoginPageState extends State<LoginPage> {
                         // Divider
                         Row(
                           children: [
-                            const Expanded(
+                            Expanded(
                               child: Divider(color: AppColors.outlineVariant),
                             ),
                             Padding(
@@ -171,7 +173,7 @@ class _LoginPageState extends State<LoginPage> {
                                 style: AppTextStyles.labelMediumGrey,
                               ),
                             ),
-                            const Expanded(
+                            Expanded(
                               child: Divider(color: AppColors.outlineVariant),
                             ),
                           ],

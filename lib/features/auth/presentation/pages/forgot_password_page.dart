@@ -60,18 +60,21 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                 // Top Icon
                 Container(
                   padding: EdgeInsets.all(16.r),
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     color: AppColors.surfaceLayer,
                     shape: BoxShape.circle,
                   ),
-                  child: const Icon(
+                  child: Icon(
                     Icons.lock_reset_rounded,
                     color: AppColors.goldAccent,
                     size: 32,
                   ),
                 ),
                 SizedBox(height: 16.h),
-                Text(AppStrings.appName, style: AppTextStyles.displayLargeGoldSerif),
+                Text(
+                  AppStrings.appName,
+                  style: AppTextStyles.displayLargeGoldSerif,
+                ),
                 SizedBox(height: 40.h),
                 // Forgot Password Card
                 Container(
@@ -107,7 +110,6 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                           labelText: AppStrings.email,
                           hintText: AppStrings.emailHint,
                           prefixIcon: const Icon(Icons.email_outlined),
-                          keyboardType: TextInputType.emailAddress,
                           validator: AppValidations.validateEmail,
                         ),
                         SizedBox(height: 40.h),
@@ -115,7 +117,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                         BlocBuilder<AuthBloc, AuthState>(
                           builder: (context, state) {
                             if (state.status is LoadingState) {
-                              return const Center(
+                              return Center(
                                 child: CircularProgressIndicator(
                                   color: AppColors.goldAccent,
                                 ),

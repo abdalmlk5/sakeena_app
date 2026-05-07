@@ -67,7 +67,10 @@ class _RegisterPageState extends State<RegisterPage> {
                 ),
                 SizedBox(height: 16.h),
                 // App Logo Name
-                Text(AppStrings.appName, style: AppTextStyles.displayLargeGoldSerif),
+                Text(
+                  AppStrings.appName,
+                  style: AppTextStyles.displayLargeGoldSerif,
+                ),
                 SizedBox(height: 40.h),
                 // Register Card
                 Container(
@@ -112,7 +115,6 @@ class _RegisterPageState extends State<RegisterPage> {
                           labelText: AppStrings.email,
                           hintText: AppStrings.emailHint,
                           prefixIcon: const Icon(Icons.email_outlined),
-                          keyboardType: TextInputType.emailAddress,
                           validator: AppValidations.validateEmail,
                         ),
                         SizedBox(height: 20.h),
@@ -121,7 +123,7 @@ class _RegisterPageState extends State<RegisterPage> {
                           controller: _passwordController,
                           labelText: AppStrings.password,
                           hintText: AppStrings.passwordHint,
-                          isPassword: true,
+                          obscureText: true,
                           prefixIcon: const Icon(Icons.lock_outline),
                           validator: AppValidations.validatePassword,
                         ),
@@ -130,7 +132,7 @@ class _RegisterPageState extends State<RegisterPage> {
                         BlocBuilder<AuthBloc, AuthState>(
                           builder: (context, state) {
                             if (state.status is LoadingState) {
-                              return const Center(
+                              return Center(
                                 child: CircularProgressIndicator(
                                   color: AppColors.goldAccent,
                                 ),

@@ -1,13 +1,14 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:easy_localization/easy_localization.dart';
 import 'package:sakeena_app/config/di/di.dart';
 import 'package:sakeena_app/config/routes/app_router.dart';
-import 'package:sakeena_app/core/utils/app_theme.dart';
 import 'package:sakeena_app/core/utils/app_strings.dart';
+import 'package:sakeena_app/core/utils/app_theme.dart';
 
+import 'core/theme/theme_cubit.dart';
 import 'features/auth/presentation/bloc/auth_bloc.dart';
 import 'features/auth/presentation/bloc/auth_event.dart';
 import 'firebase_options.dart';
@@ -22,6 +23,9 @@ void main() async {
 
   // Initialize Dependency Injection
   configureDependencies();
+
+  // Initialize Theme
+  await ThemeCubit.I.init();
 
   runApp(
     EasyLocalization(
@@ -40,21 +44,39 @@ class SakeenaApp extends StatelessWidget {
   Widget build(BuildContext context) {
     final appRouter = getIt<AppRouter>();
 
-    return BlocProvider(
-      create: (context) => getIt<AuthBloc>()..add(CheckAuthStatusRequested()),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider.value(value: ThemeCubit.I),
+
+        BlocProvider(
+          create: (context) =>
+              getIt<AuthBloc>()..add(CheckAuthStatusRequested()),
+        ),
+      ],
+
       child: ScreenUtilInit(
         designSize: const Size(390, 844),
         minTextAdapt: true,
         splitScreenMode: true,
+
         builder: (context, child) {
-          return MaterialApp.router(
-            title: AppStrings.appName,
-            debugShowCheckedModeBanner: false,
-            theme: AppTheme.darkTheme,
-            routerConfig: appRouter.router,
-            locale: context.locale,
-            supportedLocales: context.supportedLocales,
-            localizationsDelegates: context.localizationDelegates,
+          return BlocBuilder<ThemeCubit, ThemeMode>(
+            builder: (context, themeMode) {
+              return MaterialApp.router(
+                title: AppStrings.appName,
+                debugShowCheckedModeBanner: false,
+
+                theme: AppTheme.lightTheme,
+                darkTheme: AppTheme.darkTheme,
+                themeMode: themeMode,
+
+                routerConfig: appRouter.router,
+
+                locale: context.locale,
+                supportedLocales: context.supportedLocales,
+                localizationsDelegates: context.localizationDelegates,
+              );
+            },
           );
         },
       ),
