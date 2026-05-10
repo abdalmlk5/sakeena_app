@@ -90,7 +90,9 @@ class _LoginPageState extends State<LoginPage> {
                       margin: EdgeInsets.symmetric(horizontal: 24.w),
                       padding: EdgeInsets.all(32.r),
                       decoration: BoxDecoration(
-                        color: AppColors.surfaceContainer.withValues(alpha: 0.95),
+                        color: AppColors.surfaceContainer.withValues(
+                          alpha: 0.95,
+                        ),
                         borderRadius: BorderRadius.circular(32.r),
                       ),
                       child: Form(
@@ -137,7 +139,8 @@ class _LoginPageState extends State<LoginPage> {
                             SizedBox(height: 12.h),
                             // Forgot Password Link
                             GestureDetector(
-                              onTap: () => context.push(AppRoutes.forgotPassword),
+                              onTap: () =>
+                                  context.push(AppRoutes.forgotPassword),
                               child: Text(
                                 AppStrings.forgotPassword,
                                 style: AppTextStyles.labelMediumGold,
@@ -177,17 +180,23 @@ class _LoginPageState extends State<LoginPage> {
                             Row(
                               children: [
                                 Expanded(
-                                  child: Divider(color: AppColors.outlineVariant),
+                                  child: Divider(
+                                    color: AppColors.outlineVariant,
+                                  ),
                                 ),
                                 Padding(
-                                  padding: EdgeInsets.symmetric(horizontal: 16.w),
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal: 16.w,
+                                  ),
                                   child: Text(
                                     AppStrings.or,
                                     style: AppTextStyles.labelMediumGrey,
                                   ),
                                 ),
                                 Expanded(
-                                  child: Divider(color: AppColors.outlineVariant),
+                                  child: Divider(
+                                    color: AppColors.outlineVariant,
+                                  ),
                                 ),
                               ],
                             ),

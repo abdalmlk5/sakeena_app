@@ -136,7 +136,7 @@ class _RegisterPageState extends State<RegisterPage> {
                               controller: _passwordController,
                               labelText: AppStrings.password,
                               hintText: AppStrings.passwordHint,
-                              isPassword: true,
+                              obscureText: true,
                               prefixIcon: const Icon(Icons.lock_outline),
                               validator: AppValidations.validatePassword,
                             ),
