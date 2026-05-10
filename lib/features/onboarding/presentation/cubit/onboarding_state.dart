@@ -27,7 +27,7 @@ class OnboardingState extends Equatable {
       notifPreAdhan: true,
       notifIqama: true,
       selectedTheme: theme ?? ThemeMode.dark,
-      selectedLanguage: locale ?? const Locale('en'),
+      selectedLanguage: locale ?? ui.PlatformDispatcher.instance.locale,
     );
   }
 
