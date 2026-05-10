@@ -29,7 +29,12 @@ We follow a feature-based Clean Architecture structure.
 
 ### Navigation & Routing
 - **Library:** `GoRouter`
-- **Session Management:** Centralized in `AppRouter` using `CacheHelper` for fast redirects.
+- **Initial Flow:** The app starts at `AppRoutes.splash` which handles the initial delay and logic check.
+- **Session Management:** Centralized in `AppRouter` using `CacheHelper` and `SharedPreferences` for complex redirection logic (Splash -> Onboarding -> Auth -> Home).
+
+### Splash & Initialization System
+- **Pattern:** Managed by `SplashCubit` to handle startup logic (e.g., config loading, minimum delay for branding).
+- **Navigation Logic:** The Splash screen acts as a gatekeeper, checking if onboarding is completed via `SharedPreferences` before moving the user forward.
 
 ### Theming System (Dynamic Modern Luxury)
 - **Library:** `flutter_bloc` (via `ThemeCubit`).
