@@ -5,7 +5,7 @@ class PulsingDots extends StatefulWidget {
   final Color dotColor;
   final double dotSize;
 
-  const PulsingDots({super.key, required this.dotColor, this.dotSize = 8.0});
+  const PulsingDots({super.key, required this.dotColor, this.dotSize = 10.0});
 
   @override
   State<PulsingDots> createState() => _PulsingDotsState();
@@ -15,21 +15,29 @@ class _PulsingDotsState extends State<PulsingDots>
     with TickerProviderStateMixin {
   late List<AnimationController> _controllers;
   late List<Animation<double>> _animations;
+  late List<Animation<double>> _scaleAnimations;
 
   @override
   void initState() {
     super.initState();
     _controllers = List.generate(3, (index) {
       return AnimationController(
-        duration: const Duration(milliseconds: 600),
+        duration: const Duration(milliseconds: 800),
         vsync: this,
       );
     });
 
     _animations = _controllers.map((controller) {
       return Tween<double>(
-        begin: 0.3,
+        begin: 0.2,
         end: 1.0,
+      ).animate(CurvedAnimation(parent: controller, curve: Curves.easeInOut));
+    }).toList();
+
+    _scaleAnimations = _controllers.map((controller) {
+      return Tween<double>(
+        begin: 0.6,
+        end: 1.2,
       ).animate(CurvedAnimation(parent: controller, curve: Curves.easeInOut));
     }).toList();
 
@@ -38,7 +46,7 @@ class _PulsingDotsState extends State<PulsingDots>
 
   void _startAnimations() async {
     for (int i = 0; i < _controllers.length; i++) {
-      await Future.delayed(Duration(milliseconds: i * 200));
+      await Future.delayed(Duration(milliseconds: i * 250));
       if (mounted) {
         _controllers[i].repeat(reverse: true);
       }
@@ -59,15 +67,25 @@ class _PulsingDotsState extends State<PulsingDots>
       mainAxisSize: MainAxisSize.min,
       children: List.generate(3, (index) {
         return Padding(
-          padding: EdgeInsets.symmetric(horizontal: 3.w),
-          child: FadeTransition(
-            opacity: _animations[index],
-            child: Container(
-              width: widget.dotSize.w,
-              height: widget.dotSize.w,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: widget.dotColor,
+          padding: EdgeInsets.symmetric(horizontal: 5.w),
+          child: ScaleTransition(
+            scale: _scaleAnimations[index],
+            child: FadeTransition(
+              opacity: _animations[index],
+              child: Container(
+                width: widget.dotSize.w,
+                height: widget.dotSize.w,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: widget.dotColor,
+                  boxShadow: [
+                    BoxShadow(
+                      color: widget.dotColor.withValues(alpha: 0.3),
+                      blurRadius: 4,
+                      spreadRadius: 1,
+                    ),
+                  ],
+                ),
               ),
             ),
           ),

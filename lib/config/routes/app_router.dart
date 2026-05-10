@@ -29,9 +29,7 @@ class AppRouter {
   ); // 2. Inject it
 
   late final GoRouter router = GoRouter(
-    initialLocation: _prefs.getBool(AppKeys.onboardingKey) ?? false
-        ? AppRoutes.home
-        : AppRoutes.onboarding,
+    initialLocation: AppRoutes.splash,
     debugLogDiagnostics: true,
     redirect: (context, state) async {
       final bool onboardingDone =

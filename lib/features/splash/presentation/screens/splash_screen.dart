@@ -160,7 +160,7 @@ class _SplashScreenState extends State<SplashScreen>
                     const Spacer(),
 
                     // PULSING DOTS
-                    PulsingDots(dotColor: AppColors.goldAccent, dotSize: 8.0),
+                    PulsingDots(dotColor: AppColors.goldAccent, dotSize: 12.0),
                     SizedBox(height: 48.h),
                   ],
                 ),
