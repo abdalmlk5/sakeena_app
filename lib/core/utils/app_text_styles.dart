@@ -12,7 +12,7 @@ import 'app_colors.dart';
 abstract class AppTextStyles {
   // ─── Spiritual Text (Noto Serif) ───
 
-  static TextStyle get displaySpiritual => GoogleFonts.notoSerif(
+  static TextStyle get displaySpiritual => GoogleFonts.amiri(
     fontSize: 32.sp,
     fontWeight: FontWeight.w600,
     height: 1.4,
@@ -20,7 +20,7 @@ abstract class AppTextStyles {
     color: AppColors.onSurface,
   );
 
-  static TextStyle get bodyReading => GoogleFonts.notoSerif(
+  static TextStyle get bodyReading => GoogleFonts.amiri(
     fontSize: 18.sp,
     fontWeight: FontWeight.w400,
     height: 1.8,
@@ -29,83 +29,83 @@ abstract class AppTextStyles {
 
   // ─── UI Text (Manrope) ───
 
-  static TextStyle get displayLargeGoldSerif => GoogleFonts.notoSerif(
+  static TextStyle get displayLargeGoldSerif => GoogleFonts.amiri(
     fontSize: 48.sp,
     fontWeight: FontWeight.w700,
     color: AppColors.goldAccent,
     letterSpacing: 2,
   );
 
-  static TextStyle get headlineUI => GoogleFonts.manrope(
+  static TextStyle get headlineUI => GoogleFonts.amiri(
     fontSize: 24.sp,
     fontWeight: FontWeight.w600,
     height: 1.3,
     color: AppColors.onSurface,
   );
 
-  static TextStyle get titleLargeWhite => GoogleFonts.manrope(
+  static TextStyle get titleLargeWhite => GoogleFonts.amiri(
     fontSize: 22.sp,
     fontWeight: FontWeight.w700,
     color: AppColors.onSurface,
   );
 
-  static TextStyle get bodyMediumGrey => GoogleFonts.manrope(
+  static TextStyle get bodyMediumGrey => GoogleFonts.amiri(
     fontSize: 14.sp,
     fontWeight: FontWeight.w400,
     color: AppColors.onSurfaceVariant,
   );
 
-  static TextStyle get labelMediumWhite => GoogleFonts.manrope(
+  static TextStyle get labelMediumWhite => GoogleFonts.amiri(
     fontSize: 14.sp,
     fontWeight: FontWeight.w500,
     color: AppColors.onSurface,
   );
 
-  static TextStyle get labelMediumGrey => GoogleFonts.manrope(
+  static TextStyle get labelMediumGrey => GoogleFonts.amiri(
     fontSize: 14.sp,
     fontWeight: FontWeight.w500,
     color: AppColors.onSurfaceVariantDim,
   );
 
-  static TextStyle get labelMediumGold => GoogleFonts.manrope(
+  static TextStyle get labelMediumGold => GoogleFonts.amiri(
     fontSize: 14.sp,
     fontWeight: FontWeight.w600,
     color: AppColors.goldAccent,
   );
 
-  static TextStyle get snackBarText => GoogleFonts.manrope(
+  static TextStyle get snackBarText => GoogleFonts.amiri(
     fontSize: 14.sp,
     fontWeight: FontWeight.w600,
     color: AppColors.onSurface,
   );
 
-  static TextStyle get buttonDark => GoogleFonts.manrope(
+  static TextStyle get buttonDark => GoogleFonts.amiri(
     fontSize: 16.sp,
     fontWeight: FontWeight.w700,
     color: AppColors.background, // Deep Navy on Gold
   );
 
-  static TextStyle get buttonWhite => GoogleFonts.manrope(
+  static TextStyle get buttonWhite => GoogleFonts.amiri(
     fontSize: 16.sp,
     fontWeight: FontWeight.w600,
     color: AppColors.onSurface,
   );
 
-  static TextStyle get bodyUI => GoogleFonts.manrope(
+  static TextStyle get bodyUI => GoogleFonts.amiri(
     fontSize: 16.sp,
     fontWeight: FontWeight.w400,
     height: 1.6,
     color: AppColors.onSurface,
   );
 
-  static TextStyle get hintUI => GoogleFonts.manrope(
+  static TextStyle get hintUI => GoogleFonts.amiri(
     fontSize: 16.sp,
     fontWeight: FontWeight.w400,
     height: 1.6,
     color: AppColors.onSurfaceVariantDim,
   );
 
-  static TextStyle get labelSmall => GoogleFonts.manrope(
+  static TextStyle get labelSmall => GoogleFonts.amiri(
     fontSize: 12.sp,
     fontWeight: FontWeight.w500,
     height: 1.2,
@@ -113,12 +113,12 @@ abstract class AppTextStyles {
     color: AppColors.onSurfaceVariant,
   );
 
-  static TextStyle manrope({
+  static TextStyle amiri({
     required double fontSize,
     FontWeight fontWeight = FontWeight.w400,
     Color? color,
     double? height,
-  }) => GoogleFonts.manrope(
+  }) => GoogleFonts.amiri(
     fontSize: fontSize.sp,
     fontWeight: fontWeight,
     color: color ?? AppColors.onSurface,
