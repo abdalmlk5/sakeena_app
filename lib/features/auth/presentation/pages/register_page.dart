@@ -145,7 +145,7 @@ class _RegisterPageState extends State<RegisterPage> {
                             BlocBuilder<AuthBloc, AuthState>(
                               builder: (context, state) {
                                 if (state.status is LoadingState) {
-                                  return const Center(
+                                  return Center(
                                     child: CircularProgressIndicator(
                                       color: AppColors.goldAccent,
                                     ),
