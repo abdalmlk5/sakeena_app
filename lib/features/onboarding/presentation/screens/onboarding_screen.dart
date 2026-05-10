@@ -10,7 +10,7 @@ import 'package:sakeena_app/features/onboarding/presentation/pages/notifications
 import 'package:sakeena_app/features/onboarding/presentation/pages/theme_selection_page.dart';
 import 'package:sakeena_app/features/onboarding/presentation/pages/welcome_page.dart';
 import 'package:sakeena_app/features/onboarding/presentation/widgets/onboarding_nav_bar.dart';
-import 'package:sakeena_app/features/splash/presentation/widgets/geometric_pattern_painter.dart';
+import 'package:sakeena_app/core/widgets/geometric_pattern_painter.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 class OnboardingScreen extends StatefulWidget {
