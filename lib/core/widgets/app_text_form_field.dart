@@ -7,6 +7,8 @@ class AppTextFormField extends StatefulWidget {
   final Widget? prefixIcon;
   final String? labelText;
   final String? Function(String?)? validator;
+  final TextInputType? keyboardType;
+  final TextInputAction? textInputAction;
 
   const AppTextFormField({
     super.key,
@@ -16,6 +18,8 @@ class AppTextFormField extends StatefulWidget {
     this.prefixIcon,
     this.labelText,
     this.validator,
+    this.keyboardType,
+    this.textInputAction,
   });
 
   @override
@@ -36,6 +40,7 @@ class _AppTextFormFieldState extends State<AppTextFormField> {
           controller: widget.controller,
           validator: widget.validator,
           obscureText: _obscureText,
+          keyboardType: widget.keyboardType,
           decoration: InputDecoration(
             hintText: widget.hintText,
             prefixIcon: widget.prefixIcon,
@@ -56,7 +61,7 @@ class _AppTextFormFieldState extends State<AppTextFormField> {
           ),
           onTapUpOutside: (event) =>
               FocusManager.instance.primaryFocus?.unfocus(),
-          textInputAction: TextInputAction.next,
+          textInputAction: widget.textInputAction ?? TextInputAction.next,
         ),
       ],
     );

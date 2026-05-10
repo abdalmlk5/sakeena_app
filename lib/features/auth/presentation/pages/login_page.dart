@@ -120,6 +120,7 @@ class _LoginPageState extends State<LoginPage> {
                               controller: _emailController,
                               labelText: AppStrings.email,
                               hintText: AppStrings.emailHint,
+                              keyboardType: TextInputType.emailAddress,
                               prefixIcon: const Icon(Icons.email_outlined),
                               validator: AppValidations.validateEmail,
                             ),
@@ -130,6 +131,8 @@ class _LoginPageState extends State<LoginPage> {
                               labelText: AppStrings.password,
                               hintText: AppStrings.passwordHint,
                               obscureText: true,
+                              keyboardType: TextInputType.visiblePassword,
+                              textInputAction: TextInputAction.done,
                               prefixIcon: const Icon(Icons.lock_outline),
                               validator: (value) => AppValidations.required(
                                 value,

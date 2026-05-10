@@ -61,7 +61,10 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
             listener: (context, state) {
               if (state.status is SuccessState &&
                   (state.status as SuccessState).data == null) {
-                snackBars.showSuccess(context, AppStrings.passwordResetEmailSent);
+                snackBars.showSuccess(
+                  context,
+                  AppStrings.passwordResetEmailSent,
+                );
                 context.pop();
               } else if (state.status is ErrorState) {
                 final failure = (state.status as ErrorState).failure;
@@ -97,7 +100,9 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                       margin: EdgeInsets.symmetric(horizontal: 24.w),
                       padding: EdgeInsets.all(32.r),
                       decoration: BoxDecoration(
-                        color: AppColors.surfaceContainer.withValues(alpha: 0.95),
+                        color: AppColors.surfaceContainer.withValues(
+                          alpha: 0.95,
+                        ),
                         borderRadius: BorderRadius.circular(32.r),
                       ),
                       child: Form(
@@ -125,6 +130,8 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                               controller: _emailController,
                               labelText: AppStrings.email,
                               hintText: AppStrings.emailHint,
+                              keyboardType: TextInputType.emailAddress,
+                              textInputAction: TextInputAction.done,
                               prefixIcon: const Icon(Icons.email_outlined),
                               validator: AppValidations.validateEmail,
                             ),
