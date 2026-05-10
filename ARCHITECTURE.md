@@ -24,29 +24,45 @@ We follow a feature-based Clean Architecture structure.
 ### Dependency Injection (DI):
 - **Library:** `get_it` with `injectable`.
 - **Constraint:** Always inject contracts (Interfaces) into UseCases/Repositories, not concrete implementations.
-- **Initialization:** Some singletons (like `GoogleSignIn`) require explicit `initialize()` with configuration (e.g., `serverClientId` for Android) before usage.
 
 ## 3. Core Systems
 
 ### Navigation & Routing
 - **Library:** `GoRouter`
 - **Session Management:** Centralized in `AppRouter` using `CacheHelper` for fast redirects.
+
+### Theming System (Dynamic Modern Luxury)
+- **Library:** `flutter_bloc` (via `ThemeCubit`).
+- **Persistence:** `SharedPreferences` for saving user preference (Light/Dark/System).
+- **Implementation:**
+  - `AppColors`: A dynamic bridge class that automatically returns the correct color token based on the active theme (`isDark`).
+  - `AppDarkColors` & `AppLightColors`: Housing the specific HEX codes for each theme.
+  - `AppTheme`: Centralized `ThemeData` factory for Light and Dark modes.
 - **Rules:**
-  - `redirect` logic must be asynchronous and depend on `CacheHelper` to avoid "flash" loading screens during authentication checks.
-  - Root transitions (Login <-> Home) use `context.go()`, sub-screens use `context.push()`.
+  - UI components must use `AppColors.colorName` for dynamic switching.
+  - `MaterialApp.router` uses `ValueKey(themeMode)` to ensure a clean UI rebuild on switch.
+
+### Localization (Multi-language Support)
+- **Library:** `easy_localization`.
+- **System:** JSON-based translations found in `assets/translations/`.
+- **Rules:**
+  - All UI strings must be placed in `AppStrings` as getters that call the `.tr()` extension.
+  - **Reactivity:** UI components in complex flows (like Onboarding) must be wrapped in `BlocBuilder` reacting to `selectedLanguage` to ensure instant visual updates of text and font styles without waiting for a full app rebuild.
+
+### Onboarding System
+- **Pattern:** Managed by `OnboardingCubit` (marked as `@lazySingleton`).
+- **Persistence:** User choices (Theme, Language, Notifications, Location) are persisted to `SharedPreferences` via `AppKeys`.
+- **State Preservation:** The Cubit is injected into `AppRouter` and provided via `BlocProvider.value` to ensure state is maintained even when the `MaterialApp` refreshes due to theme or language changes.
+- **UI Interaction:** Uses `PageController` synced with Cubit state; `initialPage` is derived from the current state to prevent resets.
 
 ### Authentication & Profile Sync
 - **OAuth Providers:** For Google Sign-In, the repository must retrieve both `idToken` and `accessToken` (via `authorizationClient`).
 - **Profile Synchronization:** Upon any successful login (Email or OAuth), the system must ensure a corresponding user document exists in the `users` Firestore collection.
-- **Logout Strategy:** A complete logout must invalidate three layers:
-  1. Firebase Auth session (`signOut()`).
-  2. OAuth Provider session (e.g., `GoogleSignIn().signOut()`).
-  3. Local Session Cache (`CacheHelper.clearAllData()`).
+- **Persistence:** Auth status and tokens are managed via `CacheHelper` using `flutter_secure_storage`.
 
 ### Data Persistence (Cache)
-- **Library:** `flutter_secure_storage` via `CacheHelper`.
-- **Rule:** Use `AppKeys` for all storage keys.
-- **Auth Flow:** Save `isLoggedIn: 'true'` in cache upon successful login/register; clear it on logout.
+- **Library:** `flutter_secure_storage` (Auth) and `shared_preferences` (Settings).
+- **Rule:** Use `AppKeys` for all storage and cache keys. NO hardcoded string keys allowed in DataSources or Cubits.
 
 ### Error Handling & API Responses
 - **Failure System:** Unified system (`ServerFailure`, `AuthFailure`, etc.).
@@ -61,50 +77,9 @@ We follow a feature-based Clean Architecture structure.
 
 ### Git Workflow:
 - **Commits:** Follow Conventional Commits (e.g., `feat:`, `fix:`, `chore:`, `style:`).
-- **Clean Commits Rule:** 
-  - Never commit generated files (`.g.dart`, `.config.dart`, `.freezed.dart`). These should be in `.gitignore`.
-  - Do not commit environment-specific files or IDE-specific files (`.idea`, `.vscode`).
-  - Commits should be atomic and grouped by functionality (e.g., Domain layer changes in one commit, Presentation in another).
 
 ## 5. Design System
 - **Philosophy:** "Sakeena" (tranquility) - Minimalist Modern Luxury.
-- **Visual Identity:** Dark-mode primary, Gold accent, Deep Navy background.
-- **Styling Constraint:** No `.copyWith()` or `.withOpacity()` in UI. All styling must use `AppTextStyles` and `AppColors` tokens.
-
-## History
-
-- **2026-05-06:** Implemented Google Sign-In (Firebase) across the app:
-  - Added `GoogleSignIn` provider to DI (`lib/config/di/firebase_module.dart`).
-  - Extended `AuthRemoteDataSource` to support `signInWithGoogle()` and to sign out the OAuth provider during logout (`lib/features/auth/data/datasources/auth_remote_data_source.dart`).
-  - Added `signInWithGoogle()` to the `AuthRepository` contract and implemented it in `AuthRepositoryImpl` (`lib/features/auth/domain/repositories/auth_repository.dart`, `lib/features/auth/data/repositories/auth_repository_impl.dart`).
-  - Wired `SignInWithGoogleUseCase` into `AuthBloc` and added the `GoogleSignInRequested` event and handler (`lib/features/auth/presentation/bloc/*`).
-  - Hooked the Google sign-in button on the login screen to dispatch `GoogleSignInRequested` (`lib/features/auth/presentation/pages/login_page.dart`).
-  - Ensured user document is created in Firestore after OAuth sign-in and set `isLoggedIn` in cache.
-  - Files changed: listed above; follow-up: run `flutter pub get`, rebuild generated DI if needed (`flutter pub run build_runner build --delete-conflicting-outputs`).
-
-  ## 6. Follow-up - 2026-05-06 (client UI & UX fixes)
-
-  - Added a reusable SnackBar helper and widget utilities to standardize success/error feedback:
-    - `lib/core/widgets/snack_bars.dart` now exposes `snackBars.showSuccess(...)` and
-      `snackBars.showError(...)` to clear existing snackbars and show a consistent floating
-      snackbar across the app.
-  - Replaced hard-coded success/error strings with `AppStrings` constants and added
-    `loginSuccess`, `registerSuccess`, and `logoutSuccess` in `lib/core/utils/app_strings.dart`.
-  - Fixed navigation and logout behavior:
-    - Removed a local `AuthBloc` provider from `HomePage` so the root `AuthBloc` is used.
-    - Home logout now shows a success snackbar and navigates to the login route using
-      `context.go(AppRoutes.login)` so the UI updates immediately without manual reload.
-  - Google sign-in improvements:
-    - Forced account chooser by signing out cached `GoogleSignIn` before `signIn()` to
-      allow selecting a different Google account on the client (`lib/features/auth/data/datasources/auth_remote_data_source.dart`).
-    - Ensured Firestore user document creation remains part of the OAuth flow.
-  - Assets and icons:
-    - Login and Register pages use centralized asset constants (`lib/core/utils/app_assets.dart`):
-      `AppImages.appImage` for the top logo and `AppIcons.googleIcon` for the Google button.
-    - Replaced previous Icon widgets with `Image.asset` / `SvgPicture.asset` referencing `AppAssets`.
-  - Misc UI updates:
-    - Unified snackbar usage across `login`, `register`, `forgot password`, and `home` pages to use the new helpers.
-    - Converted snackbar helpers to an instance API (singleton `snackBars`) per client preference.
-
-  Notes: after these changes run `flutter pub get` and rebuild generated files if needed (`flutter pub run build_runner build --delete-conflicting-outputs`).
-
+- **Visual Identity:** 
+  - **Dark Mode:** Deep Navy background (#0B1C2E) with Gold accents (#C9A84C).
+  - **Light Mode:** Creamy/Beige background (#F7F2EA) with Dark Gold accents (#B8892A).
