@@ -47,6 +47,15 @@ We follow a feature-based Clean Architecture structure.
   - UI components must use `AppColors.colorName` for dynamic switching.
   - `MaterialApp.router` uses `ValueKey(themeMode)` to ensure a clean UI rebuild on switch.
 
+### Main Navigation & Application Shell (Main Layout)
+- **Feature Name:** `main_layout`
+- **Pattern:** Uses a centralized `MainNavigationPage` as a Scaffold shell.
+- **State Management:** `MainNavigationCubit` manages the active tab index.
+- **State Preservation:** Uses `IndexedStack` to preserve the state and scroll position of each tab (Home, Quran, Hadith, Adhkar, Profile), preventing unnecessary rebuilds when switching.
+- **UI Components:**
+  - **Bottom Navigation:** A custom floating premium navbar with rounded corners and smooth icon animations.
+  - **Placeholders:** All pending features use a unified `NavigationPlaceholderBody` that maintains the "Sakeena" visual identity (geometric patterns, elegant icons, and subtle gold accents).
+
 ### Localization (Multi-language Support)
 - **Library:** `easy_localization`.
 - **System:** JSON-based translations found in `assets/translations/`.
@@ -78,7 +87,7 @@ We follow a feature-based Clean Architecture structure.
 
 ### Code Style:
 - **Contracts First:** Always define `abstract interface class` for any external or internal service (DataSource, Repository).
-- **No Hardcoding:** All strings in `AppStrings`, all colors in `AppColors`, all keys in `AppKeys`.
+- **No Hardcoding:** All strings in `AppStrings`, all colors in `AppColors`, all keys in `AppKeys`, all icons in `AppIcons`.
 
 ### Git Workflow:
 - **Commits:** Follow Conventional Commits (e.g., `feat:`, `fix:`, `chore:`, `style:`).
@@ -88,3 +97,6 @@ We follow a feature-based Clean Architecture structure.
 - **Visual Identity:** 
   - **Dark Mode:** Deep Navy background (#0B1C2E) with Gold accents (#C9A84C).
   - **Light Mode:** Creamy/Beige background (#F7F2EA) with Dark Gold accents (#B8892A).
+- **Iconography Strategy:**
+  - **Single Source of Truth:** All icons (Material or Custom SVG) must be defined in `AppIcons` within `app_assets.dart`.
+  - **Rule:** Never use `Icons.name` or raw SVG paths directly in UI widgets. Always reference `AppIcons.iconName`.
