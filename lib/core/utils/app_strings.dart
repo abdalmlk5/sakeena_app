@@ -119,6 +119,18 @@ abstract class AppStrings {
   static String get ob4Light => 'ob4_light'.tr();
   static String get ob4System => 'ob4_system'.tr();
 
+  // Main Navigation & Tabs
+  static String get quran => 'quran'.tr();
+  static String get hadith => 'hadith'.tr();
+  static String get adhkar => 'adhkar'.tr();
+  static String get profile => 'profile'.tr();
+  static String get comingSoon => 'comingSoon'.tr();
+  static String get homeSubtitle => 'homeSubtitle'.tr();
+  static String get quranSubtitle => 'quranSubtitle'.tr();
+  static String get hadithSubtitle => 'hadithSubtitle'.tr();
+  static String get adhkarSubtitle => 'adhkarSubtitle'.tr();
+  static String get profileSubtitle => 'profileSubtitle'.tr();
+
   // Language Selection
   static String get ob4LanguageTitle => 'ob4_language_title'.tr();
   static String get arabic => 'arabic'.tr();
