@@ -9,7 +9,7 @@ import 'package:sakeena_app/core/utils/app_routes.dart';
 import 'package:sakeena_app/features/auth/presentation/pages/forgot_password_page.dart';
 import 'package:sakeena_app/features/auth/presentation/pages/login_page.dart';
 import 'package:sakeena_app/features/auth/presentation/pages/register_page.dart';
-import 'package:sakeena_app/features/home/presentation/pages/home_page.dart';
+import 'package:sakeena_app/features/main_layout/presentation/pages/main_layout_page.dart';
 import 'package:sakeena_app/features/onboarding/presentation/cubit/onboarding_cubit.dart';
 import 'package:sakeena_app/features/onboarding/presentation/screens/onboarding_screen.dart';
 import 'package:sakeena_app/features/splash/presentation/cubit/splash_cubit.dart';
@@ -108,7 +108,7 @@ class AppRouter {
       GoRoute(
         path: AppRoutes.home,
         name: 'home',
-        builder: (context, state) => const HomePage(),
+        builder: (context, state) => const MainNavigationPage(),
       ),
     ],
     errorBuilder: (context, state) => Scaffold(
