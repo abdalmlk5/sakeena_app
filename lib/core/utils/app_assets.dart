@@ -14,18 +14,24 @@ abstract class AppIcons {
   // Example: static const String yourIcon = '${_iconsPath}icon_name.svg';
 
   static const String googleIcon = '${_iconsPath}google_icon.svg';
-  // static const String homeIcon = '${_iconsPath}home_icon.svg';
-  // static const String quranIcon = '${_iconsPath}quran_icon.svg';
+  static const String homeIcon = '${_iconsPath}home_icon.svg';
+  static const String quranIcon = '${_iconsPath}quran_icon.svg';
+  static const String adhkarIcon = '${_iconsPath}adhkar_icon.svg';
+
   // static const String hadithIcon = '${_iconsPath}hadith_icon.svg';
-  // static const String adhkarIcon = '${_iconsPath}adhkar_icon.svg';
   // static const String profileIcon = '${_iconsPath}profile_icon.svg';
 
-  // temp icons untile use real icons
-  static const homeIcon = Icons.home_rounded;
-  static const quranIcon = Icons.menu_book;
+  // temp icons until use real icons
   static const hadithIcon = Icons.auto_stories_rounded;
-  static const adhkarIcon = Icons.waves_rounded;
   static const profileIcon = Icons.person_outline_rounded;
+
+  // Prayer Icons (Temp)
+  static const fajrIcon = Icons.brightness_low_rounded;
+  static const sunriseIcon = Icons.wb_sunny_outlined;
+  static const dhuhrIcon = Icons.wb_sunny_rounded;
+  static const asrIcon = Icons.cloud_queue_rounded;
+  static const maghribIcon = Icons.brightness_4_rounded;
+  static const ishaIcon = Icons.nightlight_round;
 }
 
 abstract class AppImages {
