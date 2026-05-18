@@ -85,6 +85,13 @@ abstract class AppTheme {
         ),
       ),
 
+      // Text Selection Theme
+      textSelectionTheme: TextSelectionThemeData(
+        cursorColor: AppLightColors.goldAccent,
+        selectionColor: AppLightColors.goldAccent.withValues(alpha: 0.3),
+        selectionHandleColor: AppLightColors.goldAccent,
+      ),
+
       // Divider Theme
       dividerTheme: const DividerThemeData(
         color: AppDarkColors.divider,
@@ -190,6 +197,13 @@ abstract class AppTheme {
         overlayColor: WidgetStateProperty.all(
           AppLightColors.goldAccent.withValues(alpha: 0.1),
         ),
+      ),
+
+      // Text Selection Theme
+      textSelectionTheme: TextSelectionThemeData(
+        cursorColor: AppLightColors.goldAccent,
+        selectionColor: AppLightColors.goldAccent.withValues(alpha: 0.3),
+        selectionHandleColor: AppLightColors.goldAccent,
       ),
 
       // Divider Theme
