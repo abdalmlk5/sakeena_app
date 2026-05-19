@@ -8,6 +8,5 @@ abstract class CacheModule {
   FlutterSecureStorage get secureStorage => const FlutterSecureStorage();
 
   @preResolve
-  Future<SharedPreferences> get sharedPreferences =>
-      SharedPreferences.getInstance();
+  Future<SharedPreferences> get prefs => SharedPreferences.getInstance();
 }

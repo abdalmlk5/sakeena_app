@@ -88,6 +88,8 @@ We follow a feature-based Clean Architecture structure.
 ### Code Style:
 - **Contracts First:** Always define `abstract interface class` for any external or internal service (DataSource, Repository).
 - **No Hardcoding:** All strings in `AppStrings`, all colors in `AppColors`, all keys in `AppKeys`, all icons in `AppIcons`.
+- **SDK Compatibility:** Always use `.withValues(alpha: ...)` for color transparency; strictly avoid `.withOpacity()`.
+- **Localization Helpers:** Utilize `NumberHelper` for all localized digit formatting to ensure consistent AR/EN support.
 
 ### Git Workflow:
 - **Commits:** Follow Conventional Commits (e.g., `feat:`, `fix:`, `chore:`, `style:`).

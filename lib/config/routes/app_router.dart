@@ -6,6 +6,11 @@ import 'package:sakeena_app/config/di/di.dart';
 import 'package:sakeena_app/core/cache/cache_helper.dart';
 import 'package:sakeena_app/core/utils/app_keys.dart';
 import 'package:sakeena_app/core/utils/app_routes.dart';
+import 'package:sakeena_app/features/adhkar/domain/entities/dhikr.dart';
+import 'package:sakeena_app/features/adhkar/presentation/cubit/adhkar_cubit.dart';
+import 'package:sakeena_app/features/adhkar/presentation/pages/adhkar_details_page.dart';
+import 'package:sakeena_app/features/quran/domain/entities/surah.dart';
+import 'package:sakeena_app/features/quran/presentation/pages/surah_details_page.dart';
 import 'package:sakeena_app/features/auth/presentation/pages/forgot_password_page.dart';
 import 'package:sakeena_app/features/auth/presentation/pages/login_page.dart';
 import 'package:sakeena_app/features/auth/presentation/pages/register_page.dart';
@@ -109,6 +114,25 @@ class AppRouter {
         path: AppRoutes.home,
         name: 'home',
         builder: (context, state) => const MainNavigationPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.adhkarDetails,
+        name: 'adhkarDetails',
+        builder: (context, state) {
+          final category = state.extra as AdhkarCategory;
+          return BlocProvider(
+            create: (context) => AdhkarCubit()..loadAdhkar(category.id),
+            child: AdhkarDetailsPage(categoryTitle: category.title),
+          );
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.surahDetails,
+        name: 'surahDetails',
+        builder: (context, state) {
+          final surah = state.extra as Surah;
+          return SurahDetailsPage(surah: surah);
+        },
       ),
     ],
     errorBuilder: (context, state) => Scaffold(
