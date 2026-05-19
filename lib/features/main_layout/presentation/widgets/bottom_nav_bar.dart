@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:sakeena_app/core/utils/app_colors.dart';
 import 'package:sakeena_app/core/utils/app_strings.dart';
 import 'package:sakeena_app/core/utils/app_text_styles.dart';
@@ -28,7 +29,7 @@ class BottomNavBar extends StatelessWidget {
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.08),
+            color: AppColors.shadow.withValues(alpha: 0.08),
             blurRadius: 20,
             offset: const Offset(0, -4),
           ),
@@ -89,16 +90,31 @@ class BottomNavBar extends StatelessWidget {
   }
 
   BottomNavigationBarItem _buildNavItem({
-    required IconData icon,
+    required dynamic icon,
     required String label,
     required int index,
   }) {
     final isSelected = currentIndex == index;
+    final color = isSelected
+        ? AppColors.goldAccent
+        : AppColors.onSurfaceVariantDim;
+
     return BottomNavigationBarItem(
       icon: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
         padding: EdgeInsets.symmetric(vertical: 4.h),
-        child: Icon(icon, size: isSelected ? 28.r : 24.r),
+        child: icon is String
+            ? SvgPicture.asset(
+                icon,
+                width: isSelected ? 28.r : 24.r,
+                height: isSelected ? 28.r : 24.r,
+                colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
+              )
+            : Icon(
+                icon as IconData,
+                size: isSelected ? 28.r : 24.r,
+                color: color,
+              ),
       ),
       label: label,
     );

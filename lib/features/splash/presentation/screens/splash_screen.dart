@@ -5,9 +5,9 @@ import 'package:go_router/go_router.dart';
 import 'package:sakeena_app/core/utils/app_colors.dart';
 import 'package:sakeena_app/core/utils/app_strings.dart';
 import 'package:sakeena_app/core/utils/app_text_styles.dart';
+import 'package:sakeena_app/core/widgets/geometric_pattern_painter.dart';
 import 'package:sakeena_app/features/splash/presentation/cubit/splash_cubit.dart';
 import 'package:sakeena_app/features/splash/presentation/widgets/animated_logo.dart';
-import 'package:sakeena_app/core/widgets/geometric_pattern_painter.dart';
 import 'package:sakeena_app/features/splash/presentation/widgets/pulsing_dots.dart';
 
 class SplashScreen extends StatefulWidget {
