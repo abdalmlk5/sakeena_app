@@ -9,6 +9,8 @@ import 'package:easy_localization/easy_localization.dart';
 
 abstract class AppStrings {
   // Common
+  static String get hello => 'hello'.tr();
+  static String get welcome => 'welcome'.tr();
   static String get success => 'success'.tr();
   static String get fieldRequired => 'fieldRequired'.tr();
 
@@ -93,14 +95,12 @@ abstract class AppStrings {
   static String get nameNoNumbers => 'nameNoNumbers'.tr();
   static String get phoneRequired => 'phoneRequired'.tr();
 
-  // Onboarding
+  // Onboarding & Splash
+  static String get splashTagline => 'splash_tagline'.tr();
   static String get onboardingSkip => 'onboarding_skip'.tr();
   static String get onboardingNext => 'onboarding_next'.tr();
   static String get onboardingBack => 'onboarding_back'.tr();
   static String get onboardingDone => 'onboarding_done'.tr();
-
-  // Onboarding Pages
-  static String get splashTagline => 'splash_tagline'.tr();
   static String get ob1Title => 'ob1_title'.tr();
   static String get ob1Subtitle => 'ob1_subtitle'.tr();
   static String get ob2Title => 'ob2_title'.tr();
@@ -118,6 +118,9 @@ abstract class AppStrings {
   static String get ob4Dark => 'ob4_dark'.tr();
   static String get ob4Light => 'ob4_light'.tr();
   static String get ob4System => 'ob4_system'.tr();
+  static String get ob4LanguageTitle => 'ob4_language_title'.tr();
+  static String get arabic => 'arabic'.tr();
+  static String get english => 'english'.tr();
 
   // Main Navigation & Tabs
   static String get quran => 'quran'.tr();
@@ -130,16 +133,109 @@ abstract class AppStrings {
   static String get hadithSubtitle => 'hadithSubtitle'.tr();
   static String get adhkarSubtitle => 'adhkarSubtitle'.tr();
   static String get profileSubtitle => 'profileSubtitle'.tr();
-
-  // Language Selection
-  static String get ob4LanguageTitle => 'ob4_language_title'.tr();
-  static String get arabic => 'arabic'.tr();
-  static String get english => 'english'.tr();
-
-  // Home Screen
   static String get home => 'home'.tr();
   static String get welcomeMessage => 'welcomeMessage'.tr();
   static String get logout => 'logout'.tr();
   static String get logoutSuccess => 'logoutSuccess'.tr();
   static String get signInAborted => 'signInAborted'.tr();
+
+  // Home Feature - Prayer Times
+  static String get homeNextPrayer => 'home_next_prayer'.tr();
+  static String get homeCurrentPrayer => 'home_current_prayer'.tr();
+  static String get homeFajr => 'home_fajr'.tr();
+  static String get homeSunrise => 'home_sunrise'.tr();
+  static String get homeDhuhr => 'home_dhuhr'.tr();
+  static String get homeAsr => 'home_asr'.tr();
+  static String get homeMaghrib => 'home_maghrib'.tr();
+  static String get homeIsha => 'home_isha'.tr();
+  static String get homeChangeCity => 'home_change_city'.tr();
+  static String get homeSave => 'home_save'.tr();
+  static String get homeLoading => 'home_loading'.tr();
+  static String get homeRetry => 'home_retry'.tr();
+  static String get homeLocationError => 'home_location_error'.tr();
+  static String get homePermissionDenied => 'home_permission_denied'.tr();
+  static String get homeNextLabel => 'home_next_label'.tr();
+  static String get homeCurrentLabel => 'home_current_label'.tr();
+  static String get homePrayerSettings => 'home_prayer_settings'.tr();
+  static String get quranTitle => 'quran_title'.tr();
+  static String get qiblaTitle => 'qibla_title'.tr();
+  static String get qiblaNoSensor => 'qibla_no_sensor'.tr();
+  static String get qiblaDirectionLabel => 'qibla_direction_label'.tr();
+  static String get adhkarTitle => 'adhkar_title'.tr();
+  static String get adhkarMorning => 'adhkar_morning'.tr();
+  static String get adhkarEvening => 'adhkar_evening'.tr();
+  static String get adhkarSleep => 'adhkar_sleep'.tr();
+  static String get adhkarWakeUp => 'adhkar_wake_up'.tr();
+  static String get adhkarPrayer => 'adhkar_prayer'.tr();
+  static String get adhkarMosque => 'adhkar_mosque'.tr();
+  static String get homeSearchCity => 'home_search_city'.tr();
+  static String get homeUseGps => 'home_use_gps'.tr();
+  static String get homeOrSearch => 'home_or_search'.tr();
+  static String get homeSearching => 'home_searching'.tr();
+  static String get homeNoResults => 'home_no_results'.tr();
+  static String get homeSelectLocation => 'home_select_location'.tr();
+  static String get homeGpsSubtitle => 'home_gps_subtitle'.tr();
+  static String get homeExpandHint => 'home_expand_hint'.tr();
+  static String get homeTimeRemaining => 'home_time_remaining'.tr();
+  static String get homeTimePassed => 'home_time_passed'.tr();
+  static String get homeSunriseWindow => 'home_sunrise_window'.tr();
+
+  // Home Feature - Notifications
+  static String get homeAdhanNotif => 'home_adhan_notif'.tr();
+  static String get homePreAdhanNotif => 'home_pre_adhan_notif'.tr();
+  static String get homeIqamaNotif => 'home_iqama_notif'.tr();
+  static String get homePreAdhanMin => 'home_pre_adhan_min'.tr();
+  static String get homeIqamaMin => 'home_iqama_min'.tr();
+
+  // Calculation Methods
+  static String get homeCalcMethod => 'home_calc_method'.tr();
+  static String get homeCalcEgyptian => 'home_calc_egyptian'.tr();
+  static String get homeCalcMwl => 'home_calc_mwl'.tr();
+  static String get homeCalcKarachi => 'home_calc_karachi'.tr();
+  static String get homeCalcNorthAmerica => 'home_calc_northamerica'.tr();
+  static String get homeCalcUmmAlQura => 'home_calc_ummAlQura'.tr();
+  static String get homeCalcDubai => 'home_calc_dubai'.tr();
+  static String get homeCalcKuwait => 'home_calc_kuwait'.tr();
+  static String get homeCalcQatar => 'home_calc_qatar'.tr();
+  static String get homeCalcSingapore => 'home_calc_singapore'.tr();
+  static String get homeCalcTehran => 'home_calc_tehran'.tr();
+  static String get homeCalcTurkey => 'home_calc_turkey'.tr();
+
+  // Time Units & Countdown
+  static String get homeHours => 'home_hours'.tr();
+  static String get homeMinutes => 'home_minutes'.tr();
+  static String get homeSeconds => 'home_seconds'.tr();
+
+  // Cache & Location Errors
+  static String get cacheExpiredTitle => 'cache_expired_title'.tr();
+  static String get cacheExpiredBody => 'cache_expired_body'.tr();
+  static String get cacheRetry => 'cache_retry'.tr();
+  static String get cacheLastUpdate => 'cache_last_update'.tr();
+  static String get manualLocationTitle => 'manual_location_title'.tr();
+  static String get manualLocationBody => 'manual_location_body'.tr();
+  static String get manualLocationBtn => 'manual_location_btn'.tr();
+  static String get pullRefreshHint => 'pull_refresh_hint'.tr();
+  static String get locationUpdated => 'location_updated'.tr();
+  static String get prefetchDone => 'prefetch_done'.tr();
+
+  // Location Change Dialog
+  static String get homeLocationDetectedTitle =>
+      'home_location_detected_title'.tr();
+  static String get homeLocationDetectedMsg1 =>
+      'home_location_detected_msg1'.tr();
+  static String get homeLocationDetectedMsg2 =>
+      'home_location_detected_msg2'.tr();
+  static String get homeLocationDetectedMsg3 =>
+      'home_location_detected_msg3'.tr();
+  static String homeLocationDownloadBtn(String city) =>
+      'home_location_download_btn'.tr(args: [city]);
+  static String homeLocationKeepBtn(String city) =>
+      'home_location_keep_btn'.tr(args: [city]);
+  static String homeLocationDownloadError(String city) =>
+      'home_location_download_error'.tr(args: [city]);
+  static String get homeUnexpectedError => 'home_unexpected_error'.tr();
+
+  // Compatibility Shorthands
+  static String get hourAbbr => 'home_hours'.tr();
+  static String get minuteAbbr => 'home_minutes'.tr();
 }

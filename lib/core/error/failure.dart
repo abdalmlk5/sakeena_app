@@ -21,10 +21,18 @@ class NetworkFailure extends Failure {
   const NetworkFailure(super.message);
 }
 
+class TimeoutFailure extends Failure {
+  const TimeoutFailure(super.message);
+}
+
 class ValidationFailure extends Failure {
   const ValidationFailure(super.message);
 }
 
 class AuthFailure extends Failure {
   const AuthFailure(super.message);
+}
+
+class PermissionFailure extends Failure {
+  const PermissionFailure(super.message);
 }

@@ -10,13 +10,11 @@ import 'app_colors.dart';
 /// 1. Noto Serif: For spiritual and reading content.
 /// 2. Manrope: For functional UI and navigation.
 abstract class AppTextStyles {
-  // ─── Spiritual Text (Noto Serif) ───
-
+  // ─── Spiritual (Amiri) ───
   static TextStyle get displaySpiritual => GoogleFonts.amiri(
     fontSize: 32.sp,
     fontWeight: FontWeight.w600,
     height: 1.4,
-    letterSpacing: 0.02 * 32,
     color: AppColors.onSurface,
   );
 
@@ -27,8 +25,13 @@ abstract class AppTextStyles {
     color: AppColors.onSurface,
   );
 
-  // ─── UI Text (Manrope) ───
+  static TextStyle get arabicDisplay => GoogleFonts.amiri(
+    fontSize: 28.sp,
+    fontWeight: FontWeight.w700,
+    color: AppColors.onSurface,
+  );
 
+  // ─── UI ───
   static TextStyle get displayLargeGoldSerif => GoogleFonts.amiri(
     fontSize: 48.sp,
     fontWeight: FontWeight.w700,
@@ -49,10 +52,36 @@ abstract class AppTextStyles {
     color: AppColors.onSurface,
   );
 
+  static TextStyle get bodyUI => GoogleFonts.amiri(
+    fontSize: 16.sp,
+    fontWeight: FontWeight.w400,
+    height: 1.6,
+    color: AppColors.onSurface,
+  );
+
+  static TextStyle get hintUI => GoogleFonts.amiri(
+    fontSize: 16.sp,
+    fontWeight: FontWeight.w400,
+    height: 1.6,
+    color: AppColors.onSurfaceVariantDim,
+  );
+
+  static TextStyle get body => GoogleFonts.amiri(
+    fontSize: 16.sp,
+    fontWeight: FontWeight.w400,
+    color: AppColors.onSurface,
+  );
+
   static TextStyle get bodyMediumGrey => GoogleFonts.amiri(
     fontSize: 14.sp,
     fontWeight: FontWeight.w400,
     color: AppColors.onSurfaceVariant,
+  );
+
+  static TextStyle get label => GoogleFonts.amiri(
+    fontSize: 14.sp,
+    fontWeight: FontWeight.w500,
+    color: AppColors.onSurface,
   );
 
   static TextStyle get labelMediumWhite => GoogleFonts.amiri(
@@ -73,6 +102,19 @@ abstract class AppTextStyles {
     color: AppColors.goldAccent,
   );
 
+  static TextStyle get labelSmall => GoogleFonts.amiri(
+    fontSize: 12.sp,
+    fontWeight: FontWeight.w500,
+    height: 1.2,
+    color: AppColors.onSurfaceVariant,
+  );
+
+  static TextStyle get caption => GoogleFonts.amiri(
+    fontSize: 12.sp,
+    fontWeight: FontWeight.w400,
+    color: AppColors.onSurfaceVariant,
+  );
+
   static TextStyle get snackBarText => GoogleFonts.amiri(
     fontSize: 14.sp,
     fontWeight: FontWeight.w600,
@@ -82,7 +124,7 @@ abstract class AppTextStyles {
   static TextStyle get buttonDark => GoogleFonts.amiri(
     fontSize: 16.sp,
     fontWeight: FontWeight.w700,
-    color: AppColors.background, // Deep Navy on Gold
+    color: AppColors.background,
   );
 
   static TextStyle get buttonWhite => GoogleFonts.amiri(
@@ -91,28 +133,7 @@ abstract class AppTextStyles {
     color: AppColors.onSurface,
   );
 
-  static TextStyle get bodyUI => GoogleFonts.amiri(
-    fontSize: 16.sp,
-    fontWeight: FontWeight.w400,
-    height: 1.6,
-    color: AppColors.onSurface,
-  );
-
-  static TextStyle get hintUI => GoogleFonts.amiri(
-    fontSize: 16.sp,
-    fontWeight: FontWeight.w400,
-    height: 1.6,
-    color: AppColors.onSurfaceVariantDim,
-  );
-
-  static TextStyle get labelSmall => GoogleFonts.amiri(
-    fontSize: 12.sp,
-    fontWeight: FontWeight.w500,
-    height: 1.2,
-    letterSpacing: 0.05 * 12,
-    color: AppColors.onSurfaceVariant,
-  );
-
+  // helper لو محتاج Amiri بـ specs مختلفة تماماً
   static TextStyle amiri({
     required double fontSize,
     FontWeight fontWeight = FontWeight.w400,
