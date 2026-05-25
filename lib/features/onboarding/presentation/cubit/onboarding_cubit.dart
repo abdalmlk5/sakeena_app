@@ -19,7 +19,12 @@ class OnboardingCubit extends Cubit<OnboardingState> {
   final SharedPreferences _prefs;
 
   OnboardingCubit(this._prefs)
-    : super(OnboardingState.initial(theme: ThemeCubit.I.state));
+    : super(
+        OnboardingState.initial(
+          theme: ThemeCubit.I.state,
+          locale: Locale(_prefs.getString(AppKeys.languageKey) ?? 'ar'),
+        ),
+      );
 
   void nextPage() =>
       emit(state.copyWith(currentPage: min(state.currentPage + 1, 3)));
@@ -28,6 +33,9 @@ class OnboardingCubit extends Cubit<OnboardingState> {
       emit(state.copyWith(currentPage: max(state.currentPage - 1, 0)));
 
   void setPage(int page) => emit(state.copyWith(currentPage: page));
+
+  void initLanguage(Locale locale) =>
+      emit(state.copyWith(selectedLanguage: locale));
 
   void setLocationChoice(int choice) =>
       emit(state.copyWith(locationChoice: choice));
@@ -60,7 +68,6 @@ class OnboardingCubit extends Cubit<OnboardingState> {
   }
 
   Future<void> skip(BuildContext context) async {
-    // Optionally set default values before saving
     await _savePreferences();
     _applyTheme();
     if (context.mounted) {
@@ -74,6 +81,10 @@ class OnboardingCubit extends Cubit<OnboardingState> {
     await _prefs.setBool(AppKeys.notifAdhanKey, state.notifAdhan);
     await _prefs.setBool(AppKeys.notifPreAdhanKey, state.notifPreAdhan);
     await _prefs.setBool(AppKeys.notifIqamaKey, state.notifIqama);
+    await _prefs.setString(
+      AppKeys.languageKey,
+      state.selectedLanguage.languageCode,
+    );
   }
 
   void _applyTheme() {

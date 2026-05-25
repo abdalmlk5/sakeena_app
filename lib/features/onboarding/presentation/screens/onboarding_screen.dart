@@ -1,16 +1,17 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:sakeena_app/core/utils/app_colors.dart';
 import 'package:sakeena_app/core/utils/app_strings.dart';
 import 'package:sakeena_app/core/utils/app_text_styles.dart';
+import 'package:sakeena_app/core/widgets/geometric_pattern_painter.dart';
 import 'package:sakeena_app/features/onboarding/presentation/cubit/onboarding_cubit.dart';
 import 'package:sakeena_app/features/onboarding/presentation/pages/location_page.dart';
 import 'package:sakeena_app/features/onboarding/presentation/pages/notifications_page.dart';
 import 'package:sakeena_app/features/onboarding/presentation/pages/theme_selection_page.dart';
 import 'package:sakeena_app/features/onboarding/presentation/pages/welcome_page.dart';
 import 'package:sakeena_app/features/onboarding/presentation/widgets/onboarding_nav_bar.dart';
-import 'package:sakeena_app/core/widgets/geometric_pattern_painter.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 class OnboardingScreen extends StatefulWidget {
@@ -27,7 +28,16 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   @override
   void initState() {
     super.initState();
-    final initialPage = context.read<OnboardingCubit>().state.currentPage;
+    final cubit = context.read<OnboardingCubit>();
+
+    // استخدام Future.microtask لتجنب خطأ الـ context في الـ initState
+    Future.microtask(() {
+      if (mounted) {
+        cubit.initLanguage(context.locale);
+      }
+    });
+
+    final initialPage = cubit.state.currentPage;
     _pageController = PageController(initialPage: initialPage);
     _pageOffset = initialPage.toDouble();
     _pageController.addListener(() {
