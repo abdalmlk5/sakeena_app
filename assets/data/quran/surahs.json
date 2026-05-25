@@ -1,0 +1,58 @@
+[
+  {
+    "number": 1,
+    "name": "سُورَةُ الْفَاتِحَةِ",
+    "englishName": "Al-Fatihah",
+    "englishNameTranslation": "The Opening",
+    "numberOfAyahs": 7,
+    "revelationType": "Meccan"
+  },
+  {
+    "number": 2,
+    "name": "سُورَةُ الْبَقَرَةِ",
+    "englishName": "Al-Baqarah",
+    "englishNameTranslation": "The Cow",
+    "numberOfAyahs": 286,
+    "revelationType": "Medinan"
+  },
+  {
+    "number": 3,
+    "name": "سُورَةُ آلِ عِمْرَانَ",
+    "englishName": "Al-Imran",
+    "englishNameTranslation": "Family of Imran",
+    "numberOfAyahs": 200,
+    "revelationType": "Medinan"
+  },
+  {
+    "number": 4,
+    "name": "سُورَةُ النِّسَاءِ",
+    "englishName": "An-Nisa",
+    "englishNameTranslation": "The Women",
+    "numberOfAyahs": 176,
+    "revelationType": "Medinan"
+  },
+  {
+    "number": 112,
+    "name": "سُورَةُ الإِخْلَاصِ",
+    "englishName": "Al-Ikhlas",
+    "englishNameTranslation": "Sincerity",
+    "numberOfAyahs": 4,
+    "revelationType": "Meccan"
+  },
+  {
+    "number": 113,
+    "name": "سُورَةُ الْفَلَقِ",
+    "englishName": "Al-Falaq",
+    "englishNameTranslation": "The Daybreak",
+    "numberOfAyahs": 5,
+    "revelationType": "Meccan"
+  },
+  {
+    "number": 114,
+    "name": "سُورَةُ النَّاسِ",
+    "englishName": "An-Nas",
+    "englishNameTranslation": "Mankind",
+    "numberOfAyahs": 6,
+    "revelationType": "Meccan"
+  }
+]
